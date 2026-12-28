@@ -556,3 +556,62 @@ details.history summary:hover { color: var(--accent); }
 }
 .measures th a { font-size: .83rem; font-weight: 600; color: var(--accent); text-underline-offset: 3px; }
 #example { scroll-margin-top: 24px; }
+
+/* 두 편의 관찰값과 제작 단계별 평가 */
+.pilot-summary { display:flex; flex-wrap:wrap; align-items:center; gap:6px 24px; background:var(--accent-soft); padding:13px 16px; margin:10px 0; color:var(--navy); }
+.pilot-summary div { font-size:1rem; font-weight:700; }
+.pilot-summary p { font-size:.86rem; margin:0; }
+.early .primary td, .early tbody tr:nth-child(2) td:not(:last-child) { font-weight:700; color:var(--accent); }
+.early tbody td { overflow-wrap:anywhere; }
+.early ~ .note { margin-top:10px; }
+.views { padding-top:12px; padding-bottom:12px; }
+.phase-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+.phase-nav button { font:inherit; text-align:left; border:1px solid var(--line); background:white; color:var(--navy); padding:8px 13px; cursor:pointer; scroll-margin-top:140px; }
+.phase-nav button span { display:block; font-size:.77rem; font-weight:600; color:var(--muted); }
+.phase-nav button b { font-size:.92rem; display:block; }
+.phase-nav button:hover { border-color:var(--accent); }
+.phase-nav button[aria-pressed=true] { background:var(--navy-soft); color:white; border-color:var(--navy-soft); }
+.phase-nav button[aria-pressed=true] span { color:#dceaff; }
+.phase-nav button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+#workflow .map { margin-top:12px; }
+.map a.step.in-phase { border-color:var(--accent); border-style:solid; }
+.map a.step.chosen { background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--accent); }
+.map .on.chosen, .map .on.chosen:hover { background:var(--done-bg); border-color:var(--done); box-shadow:inset 0 0 0 1px var(--done); }
+#workflow .map .on:hover { color:var(--done); background:var(--done-bg); }
+.return a.chosen { background:var(--accent-soft); outline:2px solid var(--accent); outline-offset:3px; }
+.reading { display:grid; grid-template-columns:20% 38% 42%; padding:12px 0; margin:13px 0 0; background:white; border:1px solid var(--line); border-left:4px solid var(--accent); font-size:.88rem; line-height:1.48; }
+.reading > div { padding:0 15px; }
+.reading > div + div { border-left:1px solid var(--line); }
+.reading small { display:block; font-size:.76rem; font-weight:700; color:var(--accent); margin-bottom:2px; }
+.reading strong { color:var(--navy); font-size:.97rem; }
+.read-links { display:flex; flex-wrap:wrap; gap:5px 18px; margin-top:6px; font-size:.83rem; }
+.read-links a { color:#234f88; text-underline-offset:3px; }
+.read-links .map-back { display:none; }
+#next .measures { margin-top:12px; }
+@media(min-width:801px) {
+  .diagram .step { min-height:86px; padding-block:6px; }
+  .diagram .step.shared { min-height:60%; }
+  .diagram .map .glyph { height:20px; margin-bottom:3px; }
+  .diagram .step b { font-size:.93rem; }
+  #workflow .return { padding-top:10px; }
+  .plan-key .status { margin-block:0; }
+  .diagram .views { padding-inline:16px; }
+  .phase-nav button { line-height:1.4; }
+  .diagram .switch label { padding-block:7px; }
+  #pipeline h2 { margin-bottom:6px; }
+  #pipeline .diagram-help { margin:5px 0 8px; }
+}
+@media(max-width:800px) {
+  .phase-nav { grid-template-columns:1fr 1fr; gap:6px; }
+  .phase-nav button { padding:7px 9px; }
+  .reading { grid-template-columns:1fr; gap:8px; }
+  .reading > div + div { border-left:none; border-top:1px solid var(--line); padding-top:6px; }
+  .reading > div { padding-inline:10px; }
+  .read-links .map-back { display:inline; }
+  .read-links { gap:6px 10px; }
+}
+@media(max-width:640px) {
+  .table-scroll .early td:last-child::before { content:"해석　"; }
+  .table-scroll .early :is(td,th){ padding-inline:6px; }
+  #metrics .early tr { grid-template-columns:36% 32% 32%; }
+}
