@@ -37,8 +37,10 @@
     <nav class="quick note" aria-label="현황판 바로가기">
       <a href="#pipeline">전체 흐름과 이번 MVP</a>
       <a href="#metrics">검증 지표</a>
-      <a href="#next">다음 편에 반영할 것</a>
+      <a href="#next">평가 로드맵</a>
+      <a href="#example">썸네일 실험 예시</a>
       <a href="#outputs">결과물 링크</a>
+      <a href="#archive">이전 결과물</a>
     </nav>
   </section>
 
@@ -79,6 +81,7 @@
 
   <section id="pipeline">
     <h2>3. 전체 제작 흐름과 이번 MVP</h2>
+    <p class="note diagram-help">유튜브 롱폼을 누르면 이번 MVP가 열립니다. 다른 단계를 누르면 도입할 지표와 다음 편에 반영할 방법으로 이동합니다.</p>
     <div class="diagram">
       <input class="mode" type="radio" name="view" id="overview" aria-label="전체 흐름" aria-controls="workflow" checked>
       <input class="mode" type="radio" name="view" id="mvp" aria-label="이번 MVP" aria-controls="scope">
@@ -91,49 +94,49 @@
           </div>
           <div class="map" role="group" aria-label="두 입력을 한 편의 기획으로 모으고, 채널별로 제작하고 평가한 뒤 다음 편에 반영하는 전체 설계">
             <div class="pair sources">
-              <div class="step">
+              <a class="step" href="#topics">
                 <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="M4 7h28v19H16l-7 6v-6H4zM14 3h26v18h-4M10 14h16m-16 6h10"/></svg>
                 <b>Threads 소재</b><span>Aside 자료 선별</span>
-              </div>
-              <div class="step">
+              </a>
+              <a class="step" href="#editing">
                 <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><rect x="4" y="4" width="38" height="25" rx="3"/><path d="m19 10 10 6-10 6zM11 33h24"/></svg>
                 <b>편집 레퍼런스</b><span>분석·규칙 저장</span>
-              </div>
+              </a>
             </div>
             <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h12q11 0 11 12v38q0 10 10 10h15m-48 60h12q11 0 11-12v-38q0-10 10-10M39 114l9 6-9 6"/></svg>
-            <div class="step shared">
+            <a class="step shared" href="#planning">
               <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="M28 4H7v28h26v-9M13 12h8m-8 6h5m-5 8h4M34 4l5 5-14 14-7 2 2-7zM30 8l5 5"/></svg>
               <b>한 편의 기획</b><span>근거 확인</span><span>대본·콘티</span>
-            </div>
+            </a>
             <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120h10q11 0 11-12V72q0-12 12-12h15M10 120q11 0 11 12v36q0 12 12 12h15M39 54l9 6-9 6m0 108 9 6-9 6"/></svg>
             <div class="pair channels">
               <label class="step on" for="mvp">
                 <span class="flag"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="currentColor"/><path d="M11 5l9 5-9 5Z" fill="white"/></svg> MVP <span>↗</span></span>
                 <b>유튜브 롱폼</b><span>영상 초안·자막</span>
               </label>
-              <div class="step">
+              <a class="step" href="#carousel">
                 <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><rect x="9" y="3" width="23" height="29" rx="3"/><path d="M37 6v23m5-20v17M13 25l6-8 5 6 3-3 2 3"/><circle cx="24" cy="11" r="2"/></svg>
                 <b>인스타 캐러셀</b><span>MP4·실습 자료</span>
-              </div>
+              </a>
             </div>
             <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h12q11 0 11 12v38q0 10 10 10h15m-48 60h12q11 0 11-12v-38q0-10 10-10M39 114l9 6-9 6"/></svg>
-            <div class="step shared review">
+            <a class="step shared review" href="#review">
               <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><circle cx="23" cy="18" r="15"/><path d="m15 18 6 6 11-12"/></svg>
               <b>직접 검수</b><span>수정·승인</span><span>채널별 게시</span>
-            </div>
+            </a>
             <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120h10q11 0 11-12V72q0-12 12-12h15M10 120q11 0 11 12v36q0 12 12 12h15M39 54l9 6-9 6m0 108 9 6-9 6"/></svg>
             <div class="pair results">
-              <div class="step">
+              <a class="step" href="#experiment">
                 <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="M4 3v28h38M6 8l7 2 6 10 9-4 5 6 8-1"/><circle cx="19" cy="20" r="2.5"/></svg>
                 <b>유튜브 분석</b><span>시청 유지·A/B</span>
-              </div>
-              <div class="step">
+              </a>
+              <a class="step" href="#instagram">
                 <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="m3 14 39-11-13 30-8-12-18-7zm18 7L42 3M20 21l-2 10 6-5"/></svg>
                 <b>인스타 분석</b><span>자료 요청·저장</span>
-              </div>
+              </a>
             </div>
           </div>
-          <div class="return"><strong>반응과 제작 시간·비용을 다음 소재 선정에 반영</strong></div>
+          <div class="return"><strong><a href="#learn">반응과 제작 시간·비용을 다음 소재 선정에 반영</a></strong></div>
         </div>
         <div class="focus" id="scope">
           <p class="note"><strong>수정한 대본으로 장면과 자막을 한 번에</strong>　대본을 고치면 같은 원고에서 영상과 자막을 다시 만들 수 있습니다.</p>
@@ -169,6 +172,8 @@
         </div>
       </div>
       <div class="focusbar note">
+        <a class="all" href="#next">평가 로드맵 보기 ↓</a>
+        <a class="focus" href="#draft">지금 검사하는 항목과 다음 평가 지표 ↓</a>
         <label class="all" for="mvp">유튜브 롱폼 초안 제작 범위 보기 →</label>
         <label class="focus" for="overview">← 전체 제작 흐름으로 돌아가기</label>
       </div>
@@ -180,24 +185,81 @@
   </section>
 
   <section id="next">
-    <h2>4. 다음 편에 반영할 것</h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3>유튜브 롱폼</h3>
-        <ul class="dots">
-          <li>현재는 공개 후 조회수를 직접 기록합니다. 앞으로 시청 유지율과 댓글을 함께 살펴봅니다.</li>
-          <li>썸네일은 같은 영상에서 진행한 공식 A/B 결과로 판단합니다. 영상 전체 조회수를 개별 썸네일 성과로 보지 않습니다.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>인스타그램 모션 캐러셀</h3>
-        <ul class="dots">
-          <li>실습 자료를 요청한 사람 수와 저장·공유를 확인할 계획입니다.</li>
-          <li>DM을 받기 위한 이모지 댓글은 자료 요청으로 집계합니다. 실제 활용 여부는 댓글만으로 알 수 없습니다.</li>
-        </ul>
-      </div>
+    <h2>4. 평가 로드맵 · 다음 편에서 무엇을 바꿀까?</h2>
+    <p class="note"><strong>현재</strong>　기능 검사 30/30 통과 · 실제 게시 성과는 아직입니다. 아래 시점은 각 기능의 도입 목표입니다. 데이터가 부족하면 결론을 보류합니다.</p>
+    <ol class="milestones" aria-label="시점별 평가 계획">
+      <li><a href="#measure"><span>일주일 뒤</span><strong>어디에서 시청자를 놓쳤나?</strong><em>노출 → 클릭 → 첫 30초 시청</em>썸네일과 도입부 중 어디부터 점검할지 정합니다.</a></li>
+      <li><a href="#experiment"><span>한 달 뒤</span><strong>어떤 썸네일이 시청으로 이어졌나?</strong><em>같은 영상의 공식 A/B 결과</em>공식 승자가 나오면 다음 영상에서 같은 가설을 다시 검증합니다.</a></li>
+      <li><a href="#topics"><span>세 달 뒤</span><strong>다음에 어떤 주제를 다룰까?</strong><em>소재별 반응과 제작 시간·비용</em>반복해서 반응이 좋았던 소재와 다시 시험할 편집 방식 하나를 고릅니다.</a></li>
+    </ol>
+
+    <div class="plan-heading">
+      <h3>기능별 측정 지표와 다음 결정</h3>
+      <a href="#pipeline">제작 흐름으로 ↑</a>
     </div>
-    <p class="note"><strong>다음 기획</strong>　반응과 제작 시간·비용을 함께 보고 다음 소재나 편집에서 바꿀 한 가지를 정합니다. 자동 분석은 개발 예정입니다.</p>
+    <table class="fixed measures" aria-label="활성화할 기능별 지표와 다음 편 결정">
+      <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
+      <thead><tr><th scope="col">활성화할 기능</th><th scope="col">새로 기록할 값</th><th scope="col">다음 편에 반영하는 방법</th></tr></thead>
+      <tbody>
+        <tr id="draft"><th scope="row"><span class="status done">현재 MVP</span>유튜브 롱폼 제작</th>
+          <td>입력·오류 처리, 장면과 자막의 일치 여부. 썸네일 두 안은 내부 검토용입니다.</td>
+          <td>오류가 생기면 가장 자주 틀린 원인부터 수정합니다. 기능 검사 결과로 조회수를 예측하지 않습니다.</td></tr>
+        <tr id="measure"><th scope="row"><span class="status todo">일주일 뒤</span>유튜브 영상별 리포트</th>
+          <td>같은 경과 시간의 조회수·노출수와 유입 경로별 노출 클릭률(CTR), 첫 30초 유지율, 평균 시청 지속 시간.</td>
+          <td>비슷한 유입에서 클릭률만 낮으면 제목·표지를 점검합니다. 클릭 후 초반 이탈이 크면 약속한 결과를 더 일찍 보여줍니다.</td></tr>
+        <tr id="review"><th scope="row"><span class="status todo">일주일 뒤</span>게시 전 썸네일 검수</th>
+          <td>작은 화면에서 읽히는지, 제목을 보완하는지, 첫 30초가 약속을 지키는지 등 10항목을 근거와 함께 기록합니다.</td>
+          <td>낮은 항목부터 고쳐 같은 크기로 다시 봅니다. 내부 점수는 수정 순서에만 쓰고 실제 시청 반응은 별도로 기록합니다.</td></tr>
+        <tr id="planning"><th scope="row"><span class="status todo">한 달 뒤</span>기획·제목·썸네일 분류</th>
+          <td>근거가 확인된 핵심 장면과 첫 30초의 대본을 연결합니다. 메시지, 문장 방식, 시각 표현, 감정을 각각 기록합니다.</td>
+          <td>서로 다른 콘셉트 세 안을 탐색합니다. 실제 실험에서는 제목을 고정하고 검증할 변수 하나만 바꿉니다.</td></tr>
+        <tr id="experiment"><th scope="row"><span class="status todo">한 달 뒤</span>유튜브 공식 A/B<br><a href="#example">실험 예시 보기 ↓</a></th>
+          <td>같은 영상의 후보별 시청 시간 점유율과 Studio 공식 판정. 진행 중·승자·동률·불확실을 구분합니다.</td>
+          <td>승자가 나오면 다음 유사 영상에서 재검증합니다. 동률·불확실이면 판단을 보류합니다. 영상 전체 CTR과 유지율을 후보별 실적으로 쓰지 않습니다.</td></tr>
+        <tr id="editing"><th scope="row"><span class="status todo">한 달 뒤</span>편집 레퍼런스 분석</th>
+          <td>편집 규칙 버전, 첫 결과 장면의 시점, 구간별 이탈, 첫 30초 유지율과 평균 시청 지속 시간.</td>
+          <td>비슷한 길이와 주제의 영상에서 설명 도중 이탈이 반복되면 결과 장면의 순서만 바꿔 봅니다. 한 편으로 기본 규칙을 바꾸지 않습니다.</td></tr>
+        <tr id="topics"><th scope="row"><span class="status todo">세 달 뒤</span>Threads 소재 선정</th>
+          <td>Aside 후보에서 중복과 근거 미확인 건을 거릅니다. 게시한 소재별로 동일 시간 조회수, 노출 1,000회당 시청 시간, 반복 질문을 연결합니다.</td>
+          <td>주제·길이·유입이 비슷한 편끼리 비교합니다. 조회와 시청이 함께 이어진 주제에서 다음 질문을 고릅니다.</td></tr>
+        <tr id="carousel"><th scope="row"><span class="status todo">세 달 뒤</span>인스타 캐러셀·자료 DM</th>
+          <td>자료를 요청한 고유 계정 수와 실제 발송 건수. 이모지 요청도 포함하고 같은 계정의 반복 댓글은 한 번만 셉니다.</td>
+          <td>요청은 많은데 전달이 적으면 발송 과정부터 확인합니다. 자료를 실제로 활용했는지는 댓글만으로 판단하지 않습니다.</td></tr>
+        <tr id="instagram"><th scope="row"><span class="status todo">세 달 뒤</span>인스타 반응 분석</th>
+          <td>도달 계정 수, 저장·공유 수와 도달 대비 자료 요청률. 분모가 없거나 0이면 비율은 미집계로 둡니다.</td>
+          <td>비슷한 도달에서 저장은 많은데 요청이 적으면 다음 편에서 자료 안내 문구를 시험합니다. 유튜브 조회수와 합산하지 않습니다.</td></tr>
+        <tr id="learn"><th scope="row"><span class="status todo">세 달 뒤</span>반응과 제작비 비교</th>
+          <td>주제별 반복 성과, 직접 작업 시간, 음성·렌더 비용, 유형별 공식 실험 판정과 건수.</td>
+          <td>성과가 비슷하면 작업 부담이 적은 방식을 우선합니다. 다음 소재와 유지·변경·보류 이유, 다시 검증할 가설 하나를 남깁니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">현재 조회수·노출수·CTR은 수동으로 기록할 수 있습니다. 게시 시각과 확인 시각을 함께 남기고, 리포트가 없거나 비교 조건이 다르면 판단을 보류합니다.</p>
+
+    <div class="card scope-note experiment-example" id="example">
+      <h3>썸네일 실험 예시 · 로고와 실제 결과 화면 중 어느 쪽의 시청 시간 점유율이 높을까?</h3>
+      <p><strong>검증 전 가설</strong>　업무 자동화 영상에서 서비스 로고보다 완성된 결과 화면을 보여줄 때 시청 시간 점유율이 높을 것이다.</p>
+      <div class="variants"><div><b>A</b>서비스 로고</div><span>주 피사체만 변경</span><div><b>B</b>실제 자동화 결과</div></div>
+      <p>영상·제목·문구·배치·색상은 고정합니다. 같은 영상을 다시 올리지 않고 Studio에서 동시에 비교합니다. B가 공식 승자면 가설을 지지하고, A가 이기면 이 가설을 채택하지 않습니다. 동률·불확실이면 보류합니다.</p>
+    </div>
+
+    <details class="history">
+      <summary>게시 전 · 썸네일 후보를 어떤 기준으로 검수할까?</summary>
+      <p class="note"><strong>기획</strong>　시선을 끄는지, 주제가 분명한지, 시청자의 문제와 관련되는지, 클릭할 이유가 남는지, 영상이 약속을 지키는지 확인합니다. 제목이 이미 말한 내용은 이미지로 보완합니다.</p>
+      <p class="note"><strong>실측</strong>　원본과 160×90 축소본에서 글자·줄 수, 문구와 피사체 면적, 시각 요소·얼굴 수, 명암 대비, 우측 하단 재생시간 간섭을 봅니다. 숫자의 역할, 결과 공개 수준, 증거 이미지와 제목 중복은 별도 메모로 남깁니다. 실측과 추정을 구분합니다.</p>
+      <ol class="rubric"><li>주제 명확성</li><li>시청자와의 관련성</li><li>기대 이득의 구체성</li><li>호기심</li><li>시각적 증거</li><li>시선 집중도</li><li>모바일 가독성</li><li>제목과 이미지의 일치</li><li>제목과 문구의 상호보완</li><li>영상 초반의 기대 충족</li></ol>
+      <p class="note"><strong>내부 검수</strong>　항목별 0점은 혼란 또는 부재, 1점은 일부 전달, 2점은 명확한 전달입니다. 판단 근거를 붙이고 하나라도 미평가면 20점 만점의 총점을 확정하지 않습니다. 성과 예측이나 실험 판정에 합산하지 않습니다.</p>
+    </details>
+    <details class="history">
+      <summary>게시 후 · 채널 데이터를 어떻게 비교하고 다음 실험에 남길까?</summary>
+      <ul class="metric-formulas">
+        <li><strong>노출 1,000회당 시청 시간</strong>　해당 기간의 썸네일 노출에서 발생한 시청 시간(분) ÷ 해당 노출수 × 1,000. 외부 유입을 포함한 전체 시청 시간으로 대체하지 않습니다.</li>
+        <li><strong>유형별 실험 승률</strong>　해당 유형이 이긴 횟수 ÷ 해당 유형이 포함된 승자 확정 실험 수. 동률·불확실·진행 중 건수도 따로 표시합니다. 여러 요소를 함께 바꾼 실험은 단일 변수 집계에서 제외합니다.</li>
+        <li><strong>인스타 자료 요청률</strong>　해당 게시물의 고유 요청 계정 수 ÷ 같은 기간의 도달 계정 수 × 100. 자료 요청과 일반 댓글을 구분합니다.</li>
+        <li><strong>다음 편 기록</strong>　콘텐츠·실험 ID, 타깃, 유입 경로, 관찰 기간, 가설, 바꾼 변수와 고정 조건, 반대 결과, 공식 판정, 다음에 바꿀 한 가지를 연결합니다. 분모가 없거나 0이면 계산하지 않습니다.</li>
+      </ul>
+      <div class="jump note"><strong>YouTube 도움말</strong><a href="https://support.google.com/youtube/answer/16391400?hl=ko">제목 및 썸네일 A/B 테스트</a><a href="https://support.google.com/youtube/answer/9314415?hl=ko">첫 30초 유지율</a><a href="https://support.google.com/youtube/answer/9314486?hl=ko">노출과 시청 시간</a></div>
+    </details>
+    <nav class="quick note" aria-label="평가 로드맵 이동"><a href="#pipeline">제작 흐름으로 ↑</a><a href="#next">평가 로드맵 처음으로 ↑</a><a href="#outputs">결과물과 이전 목록 ↓</a></nav>
   </section>
   <section id="outputs">
     <h2>5. 결과물 링크</h2>
@@ -207,6 +269,63 @@
       <a class="file-card" href="#metrics"><span class="file-type">표</span><span class="file-name">검증 지표</span><span class="file-role">현재 결과와 성공 기준</span></a>
     </div>
     <div class="jump note"><a href="#top">맨 위로 ↑</a><span>제작 앱과 발표 자료는 개인 Mac에서만 실행합니다.</span></div>
+    <div id="archive">
+      <h3>이전 결과물 · 3-my-agent <span class="status todo">현재 MVP에서 비활성</span></h3>
+      <p class="note">취소선은 이번 MVP에서 사용하지 않는 항목을 뜻합니다. 기존 카드 40개와 보조 링크 1개의 이름을 남겼습니다. 중복을 제외한 원본 파일 38개는 그대로 보관합니다.</p>
+      <h4>소재와 실험 자료 <span>카드 8개</span></h4>
+      <ul class="retired">
+        <li><span>JSONL</span><div><s>Threads JSONL</s></div></li>
+        <li><span>MD</span><div><s>썸네일 실험 계획</s></div></li>
+        <li><span>HTML</span><div><s>가상 시연</s></div></li>
+        <li><span>MD</span><div><s>실험 프로토콜/데이터 스키마</s></div></li>
+        <li><span>HTML</span><div><s>topic.html</s></div></li>
+        <li><span>HTML</span><div><s>index.html</s></div></li>
+        <li><span>HTML</span><div><s>하네스 관찰 기록</s></div></li>
+        <li><span>HTML</span><div><s>하네스 입문</s></div></li>
+      </ul>
+      <h4>캐러셀 제작 (HyperFrames) <span>카드 2개</span></h4>
+      <ul class="retired">
+        <li><span>MD</span><div><s>캐러셀 제작 브리프</s></div></li>
+        <li><span>MD</span><div><s>개발 지침</s></div></li>
+      </ul>
+      <h4>Day 3 과거 기록(내부 수집/검증) <span>카드 9개</span></h4>
+      <ul class="retired">
+        <li><span>MD</span><div><s>작업표</s></div></li>
+        <li><span>MD</span><div><s>평가 검증표</s></div></li>
+        <li><span>HTML</span><div><s>실제 데이터 결과 화면</s></div></li>
+        <li><span>HTML</span><div><s>가상 데이터 결과 화면</s></div></li>
+        <li><span>MD</span><div><s>새로 만든 스킬</s></div></li>
+        <li><span>MD</span><div><s>Threads 검증 담당 에이전트</s></div></li>
+        <li><span>HTML</span><div><s>새 대화 재시험 화면</s></div></li>
+        <li><span>JSON</span><div><s>가상 입력 검증 묶음</s></div></li>
+        <li><span>JSON</span><div><s>새 대화 검증 묶음</s></div></li>
+      </ul>
+      <h4>프로젝트 문서와 구현 자료 <span>카드 21개</span></h4>
+      <ul class="retired">
+        <li><span>HTML</span><div><s>권한 문제와 해결 방안</s><s>편집용 Markdown</s></div></li>
+        <li><span>MD</span><div><s>Threads 데이터 수집 스킬</s></div></li>
+        <li><span>SHELL</span><div><s>Threads.command</s></div></li>
+        <li><span>JSON</span><div><s>Threads 최신 실행 기록</s></div></li>
+        <li><span>HTML</span><div><s>index.html</s></div></li>
+        <li><span>HTML</span><div><s>topic.html</s></div></li>
+        <li><span>MD</span><div><s>agents-plan.md</s></div></li>
+        <li><span>MD</span><div><s>draft.md</s></div></li>
+        <li><span>TXT</span><div><s>agents-memo.txt</s></div></li>
+        <li><span>MD</span><div><s>doc-agent.md</s></div></li>
+        <li><span>MD</span><div><s>plan-agent.md</s></div></li>
+        <li><span>MD</span><div><s>review-agent.md</s></div></li>
+        <li><span>MD</span><div><s>eval-agent.md</s></div></li>
+        <li><span>MD</span><div><s>dev-agent.md</s></div></li>
+        <li><span>MD</span><div><s>tools/threads/README.md</s></div></li>
+        <li><span>PY</span><div><s>collect.py</s></div></li>
+        <li><span>JS</span><div><s>browser.js</s></div></li>
+        <li><span>PY</span><div><s>verify.py</s></div></li>
+        <li><span>PLIST</span><div><s>LaunchAgent.plist</s></div></li>
+        <li><span>JSON</span><div><s>19:44 실제 검증 묶음</s></div></li>
+        <li><span>JSON</span><div><s>가상 테스트 픽스처</s></div></li>
+      </ul>
+      <div class="jump note"><a href="#outputs">현재 결과물로 ↑</a><a href="#top">맨 위로 ↑</a></div>
+    </div>
   </section>
 </main>
 </body>
