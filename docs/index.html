@@ -38,6 +38,7 @@
     <nav class="quick note" aria-label="현황판 바로가기">
       <a href="#metrics">두 편의 3시간 기록</a>
       <a href="#pipeline">전체 흐름과 평가 로드맵</a>
+      <a href="#agent-roles">기존 에이전트의 역할 계승</a>
       <a href="#next">기능별 판단 기준</a>
       <a href="#example">썸네일 실험 예시</a>
       <a href="#outputs">결과물 링크</a>
@@ -87,7 +88,7 @@
 
   <section id="pipeline">
     <h2>3. 전체 제작 흐름과 평가 로드맵</h2>
-    <p class="note diagram-help">시점을 고르면 해당 단계가 강조됩니다. 각 단계를 눌러 무엇을 측정하고 다음 편에서 무엇을 바꿀지 확인하세요.</p>
+    <p class="note diagram-help">단계를 누르면 지금 하는 일, 담당 에이전트의 역할과 평가 지표가 나옵니다. 시점을 고르면 그때 도입할 기능이 강조됩니다.</p>
     <div class="diagram">
       <input class="mode" type="radio" name="view" id="overview" aria-label="전체 흐름" aria-controls="workflow" checked>
       <input class="mode" type="radio" name="view" id="mvp" aria-label="이번 MVP" aria-controls="scope">
@@ -101,8 +102,8 @@
             <button type="button" id="phase-quarter" data-phase="quarter" aria-pressed="false"><span>세 달 뒤</span><b>후속 소재 선택</b></button>
           </div>
           <div class="plan-key">
-            <strong>소재 선정부터 다음 편의 기획까지</strong>
-            <span class="status todo">개발 예정</span><span class="status progress">직접 진행</span><span class="status done">이번 MVP</span>
+            <strong>현재는 제작자와 앱이 작업합니다. 에이전트 자동 실행은 구현 예정입니다.</strong>
+            <span class="status todo">개발 예정</span><span class="status progress">직접 진행</span><span class="status done">앱 구현</span>
           </div>
           <div class="map" role="group" aria-label="두 입력을 한 편의 기획으로 모으고, 채널별로 제작하고 평가한 뒤 다음 편에 반영하는 전체 설계">
             <div class="pair sources">
@@ -118,7 +119,7 @@
             <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h12q11 0 11 12v38q0 10 10 10h15m-48 60h12q11 0 11-12v-38q0-10 10-10M39 114l9 6-9 6"/></svg>
             <a class="step shared" href="#planning">
               <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="M28 4H7v28h26v-9M13 12h8m-8 6h5m-5 8h4M34 4l5 5-14 14-7 2 2-7zM30 8l5 5"/></svg>
-              <b>한 편의 기획</b><span>근거 확인</span><span>대본·콘티</span>
+              <b>한 편의 기획</b><span>근거·대본</span><span>제목·썸네일</span>
             </a>
             <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120h10q11 0 11-12V72q0-12 12-12h15M10 120q11 0 11 12v36q0 12 12 12h15M39 54l9 6-9 6m0 108 9 6-9 6"/></svg>
             <div class="pair channels">
@@ -150,11 +151,29 @@
           </div>
           <div class="return"><strong><a href="#learn">반응과 제작 시간·비용을 다음 소재 선정에 반영</a></strong></div>
           <div class="reading" id="reading" aria-live="polite" aria-atomic="true">
-            <div><small id="read-phase">현재 MVP</small><strong id="read-step">유튜브 롱폼 제작</strong></div>
-            <div><small>측정할 지표</small><span id="read-metric">공개 후 3시간 조회수와 영상별 노출수·클릭률·평균 시청 지속 시간</span></div>
-            <div><small>다음 편에 반영</small><span id="read-action">첫 두 편의 평균을 후속편과 비교합니다.</span></div>
+            <div>
+              <small>현재 <span class="status done" id="read-status">앱 구현</span></small>
+              <strong id="read-step">유튜브 롱폼 제작</strong>
+              <span id="read-now">앱이 대본으로 무음 초안·자막·검토용 썸네일 2안을 만듭니다.</span>
+            </div>
+            <div>
+              <small>담당 에이전트 · 구현 예정</small>
+              <strong id="read-agent">A07 모션그래픽 · A12 연출 · A13 음성</strong>
+              <span id="read-purpose">편집 규칙과 실제 음성 길이에 맞춰 화면과 자막을 배치합니다.</span>
+              <a id="read-legacy" href="#agent-roles">dev-agent의 제작 도구 지원 ↓</a>
+            </div>
+            <div>
+              <small><span id="read-phase">현재 MVP</span> · 측정 지표와 다음 결정</small>
+              <span id="read-metric">공개 후 3시간 조회수와 영상별 노출수·클릭률·평균 시청 지속 시간</span>
+              <span id="read-action">첫 두 편의 평균을 후속편과 비교합니다.</span>
+            </div>
           </div>
-          <div class="read-links"><a id="read-more" href="#draft">판단 기준 자세히 보기 ↓</a><a href="#metrics">3시간 기록 ↑</a><a href="#pipeline" class="map-back">흐름도 ↑</a></div>
+          <div class="read-links">
+            <button type="button" id="switch-report" aria-controls="reading" hidden>썸네일 A/B로 전환</button>
+            <a id="read-more" href="#draft">판단 기준 자세히 보기 ↓</a>
+            <a href="#example">썸네일 3안의 변수 보기 ↓</a>
+            <a href="#metrics">3시간 기록 ↑</a><a href="#pipeline" class="map-back">흐름도 ↑</a>
+          </div>
         </div>
         <div class="focus" id="scope">
           <p class="note"><strong>수정한 대본으로 장면과 자막을 한 번에</strong>　대본을 고치면 같은 원고에서 영상과 자막을 다시 만들 수 있습니다.</p>
@@ -187,6 +206,7 @@
             </article>
           </div>
           <p class="note">음성 작업과 게시는 직접 진행합니다. 공개 3시간 후 수치를 수동으로 기록합니다. 두 편 평균 조회수　<span data-pilot="views_mean">아직</span></p>
+          <p class="note"><strong>구현 예정</strong>　에이전트 간 자동 인계, 인스타 MP4 캐러셀 제작, 플랫폼 지표 자동 수집과 실험 분석은 이번 MVP에서 실행되지 않습니다.</p>
         </div>
       </div>
       <div class="focusbar note">
@@ -195,6 +215,23 @@
         <label class="all" for="mvp">유튜브 롱폼 초안 제작 범위 보기 →</label>
         <label class="focus" for="overview">← 전체 제작 흐름으로 돌아가기</label>
       </div>
+    </div>
+    <div id="agent-roles">
+      <div class="role-heading"><h3>기존 에이전트의 역할은 어떻게 이어지나요?</h3><a href="#pipeline">선택한 단계로 ↑</a></div>
+      <p class="note">3-my-agent에서 맡았던 일을 새 제작 흐름에 맞게 나눴습니다. 이전 파일은 실행하지 않습니다. A00~A13은 설계한 역할이며, H01은 지금 검수와 게시를 맡는 제작자입니다.</p>
+      <table class="fixed inheritance" aria-label="이전 담당과 새 역할 설계, 이번 MVP의 처리 방식">
+        <colgroup><col style="width:24%"><col style="width:43%"><col style="width:33%"></colgroup>
+        <thead><tr><th scope="col">3-my-agent의 담당</th><th scope="col">이어받을 역할 · 구현 예정</th><th scope="col">이번 MVP의 처리 방식</th></tr></thead>
+        <tbody>
+          <tr data-legacy="plan-agent"><th scope="row">plan-agent<span>요구사항과 성공 기준</span></th><td><b>A00 총괄 · A03 기획 · A05 썸네일</b>대상과 질문을 정하고, 표지 실험에서 무엇을 고정하고 바꿀지 정합니다.</td><td>제작자가 주제·제목·대본을 정합니다. 앱은 입력 형식을 검사합니다.</td></tr>
+          <tr data-legacy="threads-verifier-agent"><th scope="row">threads-verifier-agent<span>저장한 원문 검증</span></th><td><b>A02 사실 검증</b>A01이 선별한 후보를 원문과 대조합니다. 수집과 선정은 별도 단계입니다.</td><td>제작자가 출처를 확인합니다. 앱에 출처를 적어도 자동 검증되지는 않습니다.</td></tr>
+          <tr data-legacy="review-agent"><th scope="row">review-agent<span>반론과 수정 의견</span></th><td><b>A09 독립 검수 · A05 썸네일 검토</b>주장의 근거와 초반 장면을 대조해 고칠 위치와 이유를 제시합니다.</td><td>H01이 검수·수정하고 게시를 결정합니다. 최종 승인은 계속 사람이 맡습니다.</td></tr>
+          <tr data-legacy="eval-agent"><th scope="row">eval-agent<span>후보별 일치 여부</span></th><td><b>A02 근거 대조 · A10 성과 분석</b>기존 대조는 A02가 맡고, 게시 후 분석은 A10에 새로 맡깁니다. A05는 표지 실험을 해석합니다.</td><td>제작자가 Studio의 수치를 옮깁니다. 두 편 모두 3시간 기록이 확인되면 평균을 계산합니다.</td></tr>
+          <tr data-legacy="doc-agent"><th scope="row">doc-agent<span>진행과 실험 결과 정리</span></th><td><b>A00 진행 기록 · A10 학습 기록</b>편별 보류 사유, 실험 판정과 다음에 바꿀 한 가지를 연결합니다.</td><td>확인한 값만 직접 기록합니다. 제작 시간과 비용의 자동 집계는 예정입니다.</td></tr>
+          <tr data-legacy="dev-agent"><th scope="row">dev-agent<span>개발과 데이터 처리</span></th><td><b>개발·유지보수와 도구로 분리</b>영상 출력·검사(M02)와 리포트 처리(M04)를 지원합니다. 편마다 호출할 에이전트에서는 제외했습니다.</td><td>브라우저가 규칙에 따라 영상과 자막을 만듭니다. 실적 계산은 별도 로컬 도구가 맡습니다.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">새로 설계한 제작 역할에는 A04 제목, A06 대본, A07 모션그래픽, A08 실습 자료, A11 레퍼런스 분석, A12 연출, A13 음성이 있습니다. 단계마다 위 흐름도에서 맡을 일을 확인할 수 있습니다.</p>
     </div>
     <details class="history"><summary>소재와 근거는 어떻게 고르나요?</summary><p class="note">현재는 제작자가 제목·출처·대본을 준비합니다. 앱은 입력 형식을 확인합니다. 앞으로는 Aside가 모은 Threads에서 중복을 거르고, 공식 자료와 재현 결과를 확인한 뒤 한 편에서 답할 질문을 정합니다.</p></details>
     <details class="history"><summary>레퍼런스와 내레이션은 어디에 쓰나요?</summary><p class="note">지금은 저장한 기본 편집 규칙을 사용합니다. 새 참고 영상에서 컷과 자막 규칙을 추출하고 버전별로 보관하는 과정은 개발 예정입니다. 직접 녹음한 음성이나 합성 음성은 Mac에서 별도로 연결합니다.</p></details>
@@ -244,10 +281,12 @@
     <p class="note">현재 YouTube Studio 캡처를 바탕으로 직접 기록합니다. 게시 시각과 확인 시각을 함께 남기고, 리포트가 없거나 비교 조건이 다르면 판단을 보류합니다.</p>
 
     <div class="card scope-note experiment-example" id="example">
-      <h3>썸네일 실험 예시 · 로고와 실제 결과 화면 중 어느 쪽의 시청 시간 점유율이 높을까?</h3>
-      <p><strong>검증 전 가설</strong>　업무 자동화 영상에서 서비스 로고보다 완성된 결과 화면을 보여줄 때 시청 시간 점유율이 높을 것이다.</p>
-      <div class="variants"><div><b>A</b>서비스 로고</div><span>주 피사체만 변경</span><div><b>B</b>실제 자동화 결과</div></div>
-      <p>영상·제목·문구·배치·색상은 고정합니다. 같은 영상을 다시 올리지 않고 Studio에서 동시에 비교합니다. B가 공식 승자면 가설을 지지하고, A가 이기면 이 가설을 채택하지 않습니다. 동률·불확실이면 보류합니다.</p>
+      <h3>썸네일 3안 실험 예시 · 어떤 장면을 보여줄까?</h3>
+      <p><strong>등록할 때</strong>　영상 ID·제목과 함께 A, B, C 순서대로 원본 이미지와 문구를 남깁니다. A·B·C는 등록 순서이며 각 안의 유형은 직접 분류합니다.</p>
+      <p><strong>네 가지 변수</strong>　메시지 유형, 문장 표현, 시각 표현, 유도하려는 감정을 따로 기록합니다. 아래 예시는 활용 제안형·질문형·기대감을 유지하고 시각 표현의 주 피사체만 바꿉니다.</p>
+      <div class="variants"><div><b>A</b>서비스 로고</div><div><b>B</b>실제 사용 화면</div><div><b>C</b>완성된 결과물</div></div>
+      <p><strong>검증 전 가설</strong>　같은 영상에서 제목·문구·배치·색상을 고정하면 결과물을 보여준 C안의 시청 시간 점유율이 가장 높을 것이다.</p>
+      <p><strong>판정</strong>　영상은 한 번만 올리고 Studio에서 함께 비교합니다. C가 공식 승자면 가설을 지지하고, A나 B가 이기면 채택하지 않습니다. 동률·불확실·진행 중이면 보류합니다. 여러 요소가 달랐다면 콘셉트 전체만 비교합니다.</p>
     </div>
 
     <details class="history">
@@ -279,7 +318,7 @@
     <div class="jump note"><a href="#top">맨 위로 ↑</a><span>제작 앱과 발표 자료는 개인 Mac에서만 실행합니다.</span></div>
     <div id="archive">
       <h3>이전 결과물 · 3-my-agent <span class="status todo">현재 MVP에서 비활성</span></h3>
-      <p class="note">취소선은 이번 MVP에서 사용하지 않는 항목을 뜻합니다. 기존 카드 40개와 보조 링크 1개의 이름을 남겼습니다. 중복을 제외한 원본 파일 38개는 그대로 보관합니다.</p>
+      <p class="note">취소선은 이번 MVP에서 실행하지 않는 항목을 뜻합니다. 기존 카드 40개와 보조 링크 1개의 이름을 남겼습니다. 중복을 제외한 원본 파일 38개는 그대로 보관합니다. <a href="#agent-roles">이어받은 역할 보기 ↑</a></p>
       <h4>소재와 실험 자료 <span>카드 8개</span></h4>
       <ul class="retired">
         <li><span>JSONL</span><div><s>Threads JSONL</s></div></li>
@@ -356,6 +395,75 @@
   const mapToRow = (key, phase) => key === "experiment" && phase === "week" ? "measure" : key;
   let currentPhase = "now";
   const baseline = document.querySelector('[data-pilot="views_mean"]').textContent;
+  // A role is a design responsibility. Only "current" describes work available today.
+  const roles = {
+    topics: {
+      state: "manual", current: "제작자가 소재를 고르고 출처를 확인해 입력합니다.",
+      agents: "A01 소재 선정 · A02 사실 검증",
+      task: "Aside 후보에서 중복을 거르고 원문과 공식 근거를 대조해 선정·보류 사유를 남깁니다.",
+      legacy: ["threads-verifier-agent", "eval-agent"]
+    },
+    editing: {
+      state: "local", current: "새 레퍼런스가 없을 때 저장된 기본 편집 규칙을 불러옵니다.",
+      agents: "A11 편집 분석 · A12 연출",
+      task: "참고 영상의 컷과 자막을 분석해 규칙과 근거 구간을 저장하고 편별 적용 방식을 정합니다.",
+      legacy: []
+    },
+    planning: {
+      state: "manual", current: "제작자가 근거를 확인하고 제목과 대본을 준비합니다.",
+      agents: "A03 기획 · A04 제목 · A05 썸네일 · A06 대본",
+      task: "한 편에서 답할 질문을 정하고 제목과 표지 3안이 약속한 내용을 첫 30초에 연결합니다.",
+      legacy: ["plan-agent"]
+    },
+    draft: {
+      state: "app", current: "앱이 대본으로 무음 초안·자막·검토용 썸네일 2안을 만듭니다. 음성은 별도 작업입니다.",
+      agents: "A07 모션그래픽 · A12 연출 · A13 음성",
+      task: "편집 규칙과 녹음 또는 합성 음성의 길이에 맞춰 장면과 자막을 배치합니다.",
+      legacy: ["dev-agent"]
+    },
+    carousel: {
+      state: "off", current: "인스타그램용 MP4 제작과 실습 자료 DM 발송은 비활성입니다.",
+      agents: "A07 모션그래픽 · A08 실습 자료",
+      task: "한 장씩 독립적으로 재생되는 MP4 7개와 댓글 요청자에게 전달할 실습 가이드를 만듭니다.",
+      legacy: []
+    },
+    review: {
+      state: "manual", current: "H01 제작자가 내용·권리·화면을 확인하고 직접 승인·게시합니다.",
+      agents: "A09 독립 검수 · A05 썸네일 검토",
+      task: "원본과 주장을 대조하고 160×90 표지와 영상 초반의 불일치를 짚습니다. 최종 결정은 H01이 맡습니다.",
+      legacy: ["review-agent"]
+    },
+    measure: {
+      state: "manual", current: "제작자가 Studio 실측값을 입력하면 로컬 도구가 두 편의 3시간 평균 조회수를 계산합니다.",
+      agents: "A10 성과 분석",
+      task: "같은 시점의 영상별 유입과 이탈을 비교합니다. 영상 전체의 클릭률을 개별 표지에 배분하지 않습니다.",
+      legacy: ["eval-agent", "doc-agent"]
+    },
+    experiment: {
+      state: "manual", current: "제작자가 Studio에서 실험을 설정하고 결과를 직접 확인합니다. 앱과는 미연결입니다.",
+      agents: "A05 썸네일 실험 · A10 성과 분석",
+      task: "가설과 고정 조건을 기록하고 공식 판정에 따라 다음 편에서 다시 시험할 변수를 고릅니다.",
+      legacy: ["plan-agent", "eval-agent", "doc-agent"]
+    },
+    instagram: {
+      state: "off", current: "인스타그램 리포트와 댓글·DM 기록을 연결하는 기능은 비활성입니다.",
+      agents: "A10 성과 분석",
+      task: "이모지 요청도 계정별로 한 번만 세고 도달·저장·실제 발송 건수와 구분합니다.",
+      legacy: ["eval-agent", "doc-agent"]
+    },
+    learn: {
+      state: "manual", current: "제작자가 기록을 보고 다음 편을 정합니다. 비용 집계와 자동 추천은 미구현입니다.",
+      agents: "A10 성과 분석 · A00 총괄 · A03 기획",
+      task: "실제 반응과 투입 비용을 함께 검토해 유지할 점과 다음 편에서 바꿀 한 가지를 기획에 넘깁니다.",
+      legacy: ["doc-agent", "plan-agent"]
+    }
+  };
+  const states = {
+    app: ["앱 구현", "done"], local: ["로컬 도구 구현", "done"],
+    manual: ["직접 진행", "progress"], off: ["미구현", "todo"]
+  };
+  const legacyRows = Array.from(id("agent-roles").querySelectorAll("[data-legacy]"));
+  const switchReport = id("switch-report");
   const short = {
     draft: [`3시간 평균 조회수　${baseline} · 영상별 노출수, 클릭률과 시청 지속 시간`, "다음 편의 3시간 조회수가 첫 두 편의 평균을 넘는지 봅니다."],
     measure: ["유입별 노출 클릭률 · 첫 30초 유지율 · 평균 시청 지속 시간", "클릭률이 낮으면 표지를, 초반 이탈이 크면 도입부를 점검합니다."],
@@ -383,6 +491,19 @@
     const heading = row.querySelector("th").cloneNode(true);
     heading.querySelectorAll("span, a, br").forEach(child => child.remove());
     id("read-step").textContent = heading.textContent.trim();
+    const role = roles[key];
+    const [state, color] = states[role.state];
+    id("read-status").textContent = state;
+    id("read-status").className = "status " + color;
+    id("read-now").textContent = role.current;
+    id("read-agent").textContent = role.agents;
+    id("read-purpose").textContent = role.task;
+    id("read-legacy").textContent = role.legacy.length
+      ? "관련 역할  " + role.legacy.join(" · ") + " ↓"
+      : "새로 설계한 역할 보기 ↓";
+    legacyRows.forEach(tr => tr.classList.toggle("related", role.legacy.includes(tr.dataset.legacy)));
+    switchReport.hidden = !["measure", "experiment"].includes(key);
+    switchReport.textContent = key === "measure" ? "썸네일 A/B로 전환 →" : "영상별 리포트로 전환 →";
     id("read-metric").textContent = short[key][0];
     id("read-action").textContent = short[key][1];
     id("read-more").href = "#" + key;
@@ -390,9 +511,14 @@
     panel.dataset.row = key;
     if (fromUser) {
       const bounds = panel.getBoundingClientRect();
-      if (bounds.bottom > innerHeight || bounds.top < 0) panel.scrollIntoView({ block: "nearest" });
+      const end = panel.nextElementSibling.getBoundingClientRect().bottom;
+      if (end > innerHeight || bounds.top < 0) {
+        if (end - bounds.top + 12 < innerHeight) window.scrollBy(0, end - innerHeight + 12);
+        else panel.scrollIntoView({ block: "start" });
+      }
     }
   }
+  switchReport.addEventListener("click", () => display(panel.dataset.row === "measure" ? "experiment" : "measure", true));
   stages.forEach(btn => {
     btn.setAttribute("aria-controls", "reading");
     btn.addEventListener("click", () => {
