@@ -1,19 +1,147 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bbakjak.ai · 제작 현황판</title><link rel="stylesheet" href="board.css">
-<header id="top"><a class="logo" href="#top">bbakjak.ai</a>
-<nav aria-label="현황판"><a href="#project">과제 소개</a><a href="#metrics">검증 지표</a><a href="#workflow">제작 흐름</a><a href="#next">다음 단계</a></nav></header>
-<main>
-<div class="hero"><div><p class="tag">콘텐츠 스튜디오　/　제작 현황판</p><h1>한 번 고친 대본, 함께 바뀌는 영상</h1><p>소재 선정부터 채널별 제작과 성과 분석까지 연결하는 개인용 콘텐츠 스튜디오</p></div><a class="go" href="#workflow">제작 흐름 보기 ↓</a></div>
-<section id="project"><h2><i>01</i>과제 한 줄</h2><div>혼자 만드는 AI 활용 콘텐츠. 이번 MVP는 제목·출처·대본을 받아 유튜브 가로 영상 초안과 자막, 썸네일 후보를 함께 만듭니다.</div></section>
-<section id="metrics"><h2><i>02</i>지금과 목표</h2><div><table><thead><tr><th>지표</th><th>지금</th><th>목표</th></tr></thead><tbody><tr><td>롱폼 제작 도구 기능 검사</td><td><b>30/30</b></td><td>모든 검사 통과</td></tr><tr><td>제작 시간</td><td>아직</td><td>아직</td></tr><tr><td>같은 경과 시간의 초기 조회수</td><td>아직</td><td>아직</td></tr></tbody></table><p class="hint">자동 검사와 공개 후 시청 데이터는 따로 기록합니다.</p></div></section>
-<section id="workflow"><h2><i>03</i>전체 제작 흐름</h2><div class="lanes">
-<button disabled>예정　Aside 수집 · 소재 추천 · 공식 자료 대조</button>
-<button disabled>예정　레퍼런스 신규 분석 · 스타일 학습</button>
-<div class="go status">로컬에서 사용 중　유튜브 롱폼 → 자막 · 썸네일 · 영상 저장</div>
-<button disabled>예정　인스타그램 모션 캐러셀 · 실습 자료 DM</button>
-<button disabled>예정　공식 A/B와 반응 · 비용 자동 분석 → 다음 소재</button>
-<p class="hint">현재는 기본 편집 규칙을 적용합니다. 음성은 개인 Mac에서 연결하고, 게시와 조회수 기록은 운영자가 직접 합니다.</p></div></section>
-<section id="next"><h2><i>04</i>남은 확인</h2><div>실제 게시 지표는 아직입니다. 새 입력에서 발생하는 오류의 이유를 분류합니다. 시간 절감은 같은 입력의 수동 제작과 앱 사용 시간을 각각 측정해 확인합니다.</div></section>
-<section><h2><i>05</i>결과물 링크</h2><div><div class="links"><a href="https://github.com/ddiyoo/my-agent">현황판 저장소 ↗</a><a href="#top">맨 위로 ↑</a></div>
-<p class="hint">제작 앱과 발표 자료는 개인 Mac에서만 실행합니다.</p></div></section>
-</main></html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bbakjak.ai · 콘텐츠 제작 흐름과 이번 MVP</title>
+<link rel="stylesheet" href="board.css">
+</head><body class="studio">
+
+<div class="flow" id="top">
+  <input class="mode" type="radio" name="view" id="overview" aria-label="전체 흐름" aria-controls="workflow" checked>
+  <input class="mode" type="radio" name="view" id="mvp" aria-label="이번 MVP" aria-controls="scope">
+  <header class="mast">
+    <a href="#top" class="logo">bbakjak.ai</a>
+    <div class="switch">
+      <label for="overview">전체 흐름</label>
+      <label for="mvp">이번 MVP</label>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="all" id="workflow">
+      <div class="heading">
+        <h1>소재 선정부터 다음 편의 기획까지</h1>
+        <p>혼자 AI 활용 콘텐츠를 만드는 사람이 두 채널의 반응과 제작비를 보고 다음 소재를 고를 수 있도록 설계했습니다.</p>
+      </div>
+      <div class="plan-key" aria-label="구현 상태">
+        <span><i class="future"></i>개발 예정</span>
+        <span><i class="human"></i>직접 진행</span>
+        <span><i class="ready"></i>이번 MVP</span>
+      </div>
+      <div class="map" role="group" aria-label="두 입력을 한 편의 기획으로 모으고, 채널별로 제작하고 평가한 뒤 다음 편에 반영하는 전체 설계">
+        <div class="pair sources">
+          <div class="step">
+            <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="M4 7h28v19H16l-7 6v-6H4zM14 3h26v18h-4M10 14h16m-16 6h10"/></svg>
+            <b>Threads 소재</b><span>Aside 자료 선별</span>
+          </div>
+          <div class="step">
+            <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><rect x="4" y="4" width="38" height="25" rx="3"/><path d="m19 10 10 6-10 6zM11 33h24"/></svg>
+            <b>편집 레퍼런스</b><span>분석·규칙 저장</span>
+          </div>
+        </div>
+        <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h12q11 0 11 12v38q0 10 10 10h15m-48 60h12q11 0 11-12v-38q0-10 10-10M39 114l9 6-9 6"/></svg>
+        <div class="step shared">
+          <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="M28 4H7v28h26v-9M13 12h8m-8 6h5m-5 8h4M34 4l5 5-14 14-7 2 2-7zM30 8l5 5"/></svg>
+          <b>한 편의 기획</b><span>근거 확인</span><span>대본·콘티</span>
+        </div>
+        <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120h10q11 0 11-12V72q0-12 12-12h15M10 120q11 0 11 12v36q0 12 12 12h15M39 54l9 6-9 6m0 108 9 6-9 6"/></svg>
+        <div class="pair channels">
+          <label class="step on" for="mvp">
+            <div class="flag"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="currentColor"/><path d="M11 5l9 5-9 5Z" fill="var(--ink)"/></svg> MVP <span>↗</span></div>
+            <b>유튜브 롱폼</b><span>영상 초안·자막</span>
+          </label>
+          <div class="step">
+            <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><rect x="9" y="3" width="23" height="29" rx="3"/><path d="M37 6v23m5-20v17M13 25l6-8 5 6 3-3 2 3"/><circle cx="24" cy="11" r="2"/></svg>
+            <b>인스타 캐러셀</b><span>MP4·실습 자료</span>
+          </div>
+        </div>
+        <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h12q11 0 11 12v38q0 10 10 10h15m-48 60h12q11 0 11-12v-38q0-10 10-10M39 114l9 6-9 6"/></svg>
+        <div class="step shared review">
+          <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><circle cx="23" cy="18" r="15"/><path d="m15 18 6 6 11-12"/></svg>
+          <b>직접 검수</b><span>수정·승인</span><span>채널별 게시</span>
+        </div>
+        <svg class="join" viewBox="0 0 50 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120h10q11 0 11-12V72q0-12 12-12h15M10 120q11 0 11 12v36q0 12 12 12h15M39 54l9 6-9 6m0 108 9 6-9 6"/></svg>
+        <div class="pair results">
+          <div class="step">
+            <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="M4 3v28h38M6 8l7 2 6 10 9-4 5 6 8-1"/><circle cx="19" cy="20" r="2.5"/></svg>
+            <b>유튜브 분석</b><span>시청 유지·A/B</span>
+          </div>
+          <div class="step">
+            <svg class="glyph" viewBox="0 0 46 36" aria-hidden="true"><path d="m3 14 39-11-13 30-8-12-18-7zm18 7L42 3M20 21l-2 10 6-5"/></svg>
+            <b>인스타 분석</b><span>자료 요청·저장</span>
+          </div>
+        </div>
+      </div>
+      <div class="return"><strong>반응과 제작 시간·비용을 다음 소재 선정에 반영</strong></div>
+    </div>
+    <div class="focus" id="scope">
+      <div class="heading">
+        <h1>수정한 대본으로 장면과 자막을 한 번에</h1>
+        <p>장면과 자막을 따로 고치던 일을 줄이기 위해, 같은 대본에서 둘을 함께 만드는 기능부터 구현했습니다.</p>
+      </div>
+      <div class="zoom">
+        <article>
+          <h2>직접 입력</h2>
+          <ul class="items">
+            <li>영상 제목</li>
+            <li>근거 자료명 또는 URL</li>
+            <li>준비한 대본</li>
+          </ul>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="timeline">
+          <h2>앱이 장면과 시간을 구성</h2>
+          <div class="tracks" role="img" aria-label="대본에서 수정한 문장에 맞춰 장면과 자막을 같은 시간대로 배치">
+            <div>대본<span><i></i><b>수정</b><i></i></span></div>
+            <div>화면<span><i></i><b>장면</b><i></i></span></div>
+            <div>자막<span><i></i><b>시간</b><i></i></span></div>
+          </div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article>
+          <h2>유튜브 롱폼 초안</h2>
+          <ul class="items">
+            <li>16:9 무음 영상</li>
+            <li>한글 자막 파일</li>
+            <li>썸네일 후보 2안</li>
+          </ul>
+        </article>
+      </div>
+      <p class="scope-note">음성은 별도로 입히고, 최종 검수와 게시, 조회수 기록은 직접 합니다.</p>
+    </div>
+  </main>
+  <div class="focusbar">
+    <div class="all"><b>이번 MVP</b> 유튜브 롱폼 초안 제작</div>
+    <label class="all switch-next" for="mvp">구현 범위 보기 →</label>
+    <div class="focus"><b>기능 검사</b> 현재 30/30 · 목표 30건 통과</div>
+    <label class="focus switch-next" for="overview">← 전체 흐름</label>
+  </div>
+
+</div>
+
+<div class="below" id="project">
+  <section><h2><i>01</i>왜 편집부터?</h2><div>대본 한 줄을 수정할 때마다 화면 문구와 자막의 표시 시간을 따로 맞춰야 했습니다. 이번 MVP는 같은 대본에서 무음 영상과 자막을 함께 만들어 수정할 곳을 줄입니다.</div></section>
+  <section id="metrics"><h2><i>02</i>검증 지표</h2><div>
+    <table><thead><tr><th>지표</th><th>지금</th><th>목표</th></tr></thead><tbody>
+      <tr><td>롱폼 제작 기능 검사</td><td><b>30/30 통과</b></td><td>30건 모두 통과</td></tr>
+      <tr><td>한 편에 들인 작업 시간</td><td>아직</td><td>아직</td></tr>
+      <tr><td>같은 경과 시간의 초기 조회수</td><td>아직</td><td>아직</td></tr>
+    </tbody></table>
+    <p class="hint">새 입력 처리 10건 · 오류 차단 16건 · 시연 예시 3건 · CSV 대조 1건. 시간 절감과 시청자 반응은 별도로 측정합니다.</p>
+  </div></section>
+  <section><h2><i>03</i>단계별 구현 범위</h2><div class="notes">
+    <details><summary>소재와 근거는 어떻게 고르나요?</summary><p>현재는 제작자가 제목·출처·대본을 준비합니다. 앱은 입력 형식을 확인합니다. 앞으로는 Aside가 모은 Threads에서 중복을 거르고, 공식 자료와 재현 결과를 확인한 뒤 한 편에서 답할 질문을 정합니다.</p></details>
+    <details><summary>레퍼런스와 내레이션은 어디에 쓰나요?</summary><p>지금은 저장한 기본 편집 규칙을 사용합니다. 새 참고 영상에서 컷과 자막 규칙을 추출하고 버전별로 보관하는 과정은 개발 예정입니다. 직접 녹음한 음성이나 합성 음성은 Mac에서 별도로 연결합니다.</p></details>
+    <details><summary>이번에 앱이 만드는 결과물은 무엇인가요?</summary><p>대본을 장면 단위로 나누고 문장별 시간을 계산해 16:9 무음 모션그래픽과 한글 자막을 만듭니다. 썸네일 두 안은 내부 검토용입니다. 인스타그램용 MP4 캐러셀과 실습 자료 전달 기능은 개발 예정입니다.</p></details>
+    <details><summary>게시 전에는 무엇을 확인하나요?</summary><p>제작자가 직접 근거와 사용 권리, 화면 가독성, 제목·썸네일의 약속을 영상 초반에 보여주는지 검토합니다. 부족한 부분은 수정하고 승인한 버전만 직접 게시합니다.</p></details>
+  </div></section>
+  <section id="next"><h2><i>04</i>다음 편에 반영할 것</h2><div class="notes">
+    <p><b>유튜브</b>　공개 후 조회수는 직접 기록합니다. 앞으로는 시청 유지율과 댓글을 살피고, 썸네일은 같은 영상에서 진행한 공식 A/B 결과로 판단합니다.</p>
+    <p><b>인스타그램</b>　실습 자료를 요청한 사람 수와 저장·공유를 봅니다. 자료를 받기 위한 이모지 댓글은 요청으로 집계합니다. 자료를 실제로 활용했는지는 알 수 없습니다.</p>
+    <p><b>다음 기획</b>　반응과 제작 시간·비용을 함께 보고 다음 소재나 편집에서 바꿀 한 가지를 정합니다. 자동 분석은 개발 예정입니다.</p>
+  </div></section>
+
+  <section><h2><i>05</i>결과물 링크</h2><div>
+    <div class="links"><a href="https://github.com/ddiyoo/my-agent">현황판 저장소 ↗</a><a href="#top">맨 위로 ↑</a></div>
+    <p class="hint">제작 앱과 발표 자료는 개인 Mac에서만 실행합니다.</p>
+  </div></section>
+</div>
+</body></html>
