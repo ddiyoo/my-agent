@@ -1,0 +1,7 @@
+# Publish only the dashboard. The Pages source is main:/docs.
+/*
+!/.gitignore
+!/docs/
+/docs/*
+!/docs/index.html
+!/docs/board.css
