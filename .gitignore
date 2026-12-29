@@ -1,4 +1,4 @@
-# Publish only the dashboard and two presentation pages. The Pages source is main:/docs.
+# Publish only the dashboard, the presentation pages and their shared script. The Pages source is main:/docs.
 /*
 !/.gitignore
 !/docs/
@@ -9,3 +9,5 @@
 /docs/talk/*
 !/docs/talk/intro.html
 !/docs/talk/roadmap.html
+!/docs/talk/demo.html
+!/docs/studio-spline.js
