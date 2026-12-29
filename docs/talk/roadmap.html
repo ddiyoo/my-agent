@@ -14,20 +14,14 @@
   * { box-sizing:border-box; }
   body { margin:0; color:var(--ink); background:#e9ebef; font:500 var(--body)/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.035em; word-break:keep-all; }
   h1,h2,h3,p,ol { margin:0; }
-  a { color:inherit; text-decoration:none; }
-  a:hover { text-decoration:underline; text-underline-offset:.17em; }
-  a:focus-visible { outline:3px solid #e89123; outline-offset:3px; }
   main { width:min(100%,2180px); min-height:100svh; margin:auto; border-top:clamp(6px,.76vh,12px) solid var(--navy); padding:3vh var(--pad); display:flex; flex-direction:column; justify-content:space-between; gap:1.65vh; background:#fff; }
   header { border-bottom:1px solid var(--line); padding-bottom:2vh; }
-  .title, .scope-label, .result, .plan, .byline { display:flex; align-items:center; }
-  .title,.scope-label,.result { justify-content:space-between; gap:1em; }
+  .title, .scope-label, .plan, .byline { display:flex; align-items:center; }
+  .title,.scope-label { justify-content:space-between; gap:1em; }
   h1 { color:var(--navy); font-size:clamp(40px,min(4.12vw,7vh),96px); line-height:1.15; font-weight:800; letter-spacing:-.053em; }
   .byline { color:var(--muted); white-space:nowrap; }
 
   .result { border-top:1px solid var(--line); padding-top:1.8vh; color:var(--muted); }
-  .result a { flex:none; color:var(--navy); font-weight:650; }
-  .result .action { display:flex; align-items:center; gap:.5em; padding:.4em .84em; background:var(--navy); color:white; }
-  .result .action:hover { background:var(--accent); text-decoration:none; }
   @media(min-width:900px) and (max-width:1150px){ :root { --pad:2.1vw; } }
   @media(min-width:900px) and (max-height:730px){
     main { padding-block:2.25vh; gap:1.1vh; }
@@ -38,11 +32,10 @@
     main { padding-block:1.65vh; gap:1.12vh; }
     header { padding-bottom:1.12vh; }
     .result { padding-top:1vh; }
-    .result .action { padding-block:.28em; }
   }
   @media(max-width:899px){
     main { gap:26px; padding-block:22px; }
-    .title,.result { flex-direction:column; align-items:start; gap:12px; }
+    .title { flex-direction:column; align-items:start; gap:12px; }
     .byline { order:-1; }
     h1 { text-wrap:balance; }
   }
@@ -75,17 +68,12 @@
   .timeline p{text-wrap:balance}
   .timeline p span{white-space:nowrap}
   .timeline h2{line-height:1.22}
-  .result{gap:.7em;padding-top:1.12vh}
-  .result nav{display:flex;align-items:center;gap:1em}
-  .result .action{padding:.34em .72em}
-  .result a.axis-link{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
-  .result p{flex:1}
+  .result{padding-top:1.12vh}
   @media(min-width:900px) and (max-width:1150px){
     .timeline li{padding:.55em .43em}
     .timeline h2{font-size:1.035em}
     col:first-child{width:19%}col:nth-child(2){width:13%}col:nth-child(3){width:35%}
     th,td{padding-inline:.2em}
-    .result nav{gap:.6em}
   }
   @media(min-width:900px) and (max-height:780px) {
     main{padding-block:1.45vh;gap:1.05vh}
@@ -97,14 +85,12 @@
     .context{margin:.21em 0 0}
     .timeline li{padding-block:.38em;gap:.12em}
     th,td{padding-block:.16em}
-    .result .action{padding-block:.25em}
     .result{padding-top:.88vh}
   }
   @media(max-width:899px) {
     main{gap:23px;padding-block:22px}
     h1{font-size:clamp(32px,6vw,46px)}
     .context{margin:.6em 0 0;text-wrap:pretty}
-    .result nav{flex-wrap:wrap;gap:.65em;width:100%;justify-content:space-between}
     .timeline{grid-template-columns:1fr;gap:26px}
     .timeline li{padding:.7em}
     .timeline li:not(:last-child)::after{width:9px;height:9px;left:50%;top:calc(100% + 11px);transform:translate(-50%,-50%) rotate(135deg)}
@@ -140,7 +126,6 @@
   </table>
   <footer class="result">
     <p><strong>AI 모의 선택</strong>과 <strong>실제 시청 지표</strong>는 따로 기록합니다.</p>
-    <nav aria-label="발표 자료"><a class="axis-link" href="demo.html#taxonomy">시안별 분류 예시</a><a class="action" href="../index.html">현황판 →</a></nav>
   </footer>
 </main>
 <!-- cursor-light:start -->
