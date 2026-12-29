@@ -1,7 +1,11 @@
-# Publish only the dashboard. The Pages source is main:/docs.
+# Publish only the dashboard and two presentation pages. The Pages source is main:/docs.
 /*
 !/.gitignore
 !/docs/
 /docs/*
 !/docs/index.html
 !/docs/board.css
+!/docs/talk/
+/docs/talk/*
+!/docs/talk/intro.html
+!/docs/talk/roadmap.html
