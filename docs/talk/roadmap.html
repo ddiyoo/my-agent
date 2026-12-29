@@ -115,19 +115,106 @@ footer p strong { color:#f4f6f8; font-weight:600; }
   tr+tr { margin-top:1em; }
   td:last-child::before { content:"→ "; }
 }
+/* The four choices stay visible on the opening screen. */
+header {padding-block:2.2vh;gap:1.4vh;min-height:26vh}
+header .eyebrow {display:flex;align-items:center;gap:.7em;margin:0;flex-wrap:wrap}
+.eyebrow span {font-weight:570;color:#c5d1d6}
+h1 {font-size:clamp(38px,min(3.76vw,6.6vh),80px);line-height:1.18}
+button {font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0}
+button:focus-visible {outline:3px solid #fff;outline-offset:3px}
+.axis-set {display:flex;align-items:stretch;gap:.36em;flex-wrap:wrap}
+.axis-set button {border:1px solid #526066;display:flex;gap:.36em;justify-content:center;align-items:baseline;font-weight:630;border-radius:9px;padding:.32em .52em;line-height:1.25;white-space:nowrap;background:#12181b}
+.axis-set button span {color:var(--mint);font-weight:550;font-variant-numeric:tabular-nums}
+.axis-set button:hover,.axis-set button[aria-pressed=true] {color:#f6fffd;background:#17342e;border-color:var(--mint)}
+.axis-set button:active{background:#21493f}
+.eyebrow button {display:inline-flex;align-items:center;gap:.23em;color:#cfdbdf;font-weight:540}
+.eyebrow button::after {content:"";display:inline-block;width:.29em;height:.29em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.06em) rotate(45deg)}
+.eyebrow button:hover {color:var(--mint)}
+.step li {padding-right:.9em}
+.step li:last-child {padding-right:0}
+.step b {margin-top:1.14em}
+.step h2 {font-size:1.13em}
+.step p {line-height:1.35}
+footer a.axis-link{color:var(--mint);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+footer a.axis-link:hover {color:#fff}
+footer nav {gap:.9em}
+footer p{flex:1}
+#axis-dialog {width:min(95vw,44em);max-width:none;max-height:94svh;margin:auto;padding:1em 1.25em 1.05em;border:1px solid #485856;border-radius:18px;background:#0d1216;color:#f2f6fa;box-shadow:0 20px 100px #0008;overflow:auto;overscroll-behavior:contain}
+#axis-dialog::backdrop {background:rgba(1,4,8,.78)}
+body:has(#axis-dialog[open]){overflow:hidden}
+.dialog-head {display:flex;gap:1em;align-items:center;justify-content:space-between;margin-bottom:.7em}
+.dialog-head h2 {font-size:1.36em;letter-spacing:-.04em}
+.dialog-head button {color:#cbd7dc;white-space:nowrap;padding:.25em .12em}
+.dialog-head button:hover {color:var(--mint)}
+#axis-dialog .axis-set {margin:0 0 .82em}
+#axis-dialog .axis-set button {flex:1 0 auto}
+.axis-item {padding:.52em 0 .56em;border-top:1px solid #354246}
+.axis-item h3 {color:var(--mint);display:flex;align-items:baseline;gap:.35em .75em;flex-wrap:wrap;line-height:1.28}
+.axis-item h3 span {color:#ced7df;font-weight:520}
+.axis-item ul {list-style:none;padding:0;margin:.36em 0 0;display:flex;flex-wrap:wrap;font-weight:530;line-height:1.46;gap:.03em 0}
+.axis-item li:not(:last-child)::after {content:"·";color:#74868f;margin-inline:.32em}
+.axis-item p {margin:.58em 0 0;color:#cdd7df}
+.axis-item p b,.axis-note b {color:var(--mint);font-weight:680}
+.axis-item .experiment {margin-top:.8em;padding:.3em .85em .85em;background:#182722;border-left:3px solid var(--mint)}
+.axis-note{color:#c4d2d8;margin-top:.6em;line-height:1.4}
+.axis-note a {color:var(--mint);font-weight:650;text-decoration:underline;text-underline-offset:.19em}
+.axis-item[hidden],.experiment[hidden],.rule[hidden]{display:none}
+@media(min-width:930px) and (max-width:1150px) {
+  header{padding-right:23%}
+  [data-studio-scene]{width:27%}
+  .axis-set button{padding-inline:.32em;gap:.27em}
+  .step li{padding-right:.45em}
+  .step h2{font-size:1.035em}
+  .step p{line-height:1.27}
+  footer nav{gap:.6em}
+}
+@media(min-width:930px) and (max-height:770px){
+ main{gap:1.3vh;padding-bottom:1.65vh}
+ header{padding-block:1.8vh;gap:1.25vh}
+ th,td{padding-block:.31em}
+ footer{padding-top:1.32vh}
+ .step b{margin-block:1.06em .17em}
+ #axis-dialog{padding-block:.72em}
+ #axis-dialog .axis-set,.dialog-head{margin-bottom:.56em}
+ .axis-item{padding-block:.38em}
+}
+@media(min-width:930px) and (max-height:670px){
+ header{min-height:0;gap:.8vh;padding-block:1.1vh}
+ .step p{line-height:1.24}
+ th,td{padding-block:.2em}
+ .axis-set button{padding-block:.21em}
+ footer .action{padding-block:.21em}
+ main{gap:1.1vh;padding-bottom:1.1vh}
+}
+@media(max-width:929px){
+ header{min-height:0;padding:18px var(--pad) 25px;gap:16px}
+ [data-studio-scene]{margin-bottom:0}
+ .step li{padding-right:0}
+ footer nav{gap:.8em;align-items:center}
+ h1{font-size:clamp(33px,6vw,48px)}
+ .axis-set {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42em}
+ .axis-set button{white-space:normal;gap:.3em;padding:.38em .2em;flex-wrap:wrap}
+ #axis-dialog{padding:.7em;max-height:96svh}
+ #axis-dialog .axis-set button:first-child{grid-column:1/-1}
+ .dialog-head h2{font-size:1.15em}
+ .axis-item h3{display:block}
+ .axis-item h3 span{display:block;margin-top:.2em}
+ header .eyebrow{gap:.35em .7em}
+}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <p class="eyebrow">평가 로드맵</p>
-    <h1>시청자 반응으로 다음 편 개선하기</h1>
+    <div class="eyebrow">평가 로드맵 <button type="button" aria-haspopup="dialog" aria-controls="axis-dialog" data-axis="all">전체 클래스 38개</button></div>
+    <h1>네 변수와 시청자 반응 연결하기</h1>
+    <div class="axis-set" role="group" aria-label="썸네일 변수와 클래스별 측정 계획"><button type="button" aria-haspopup="dialog" aria-controls="axis-dialog" data-axis="0">메시지 <span>12개</span></button><button type="button" aria-haspopup="dialog" aria-controls="axis-dialog" data-axis="1">문장 <span>7개</span></button><button type="button" aria-haspopup="dialog" aria-controls="axis-dialog" data-axis="2">시각 표현 <span>9개</span></button><button type="button" aria-haspopup="dialog" aria-controls="axis-dialog" data-axis="3">의도한 감정 <span>10개</span></button></div>
     <div data-studio-scene aria-hidden="true"></div>
   </header>
   <ol class="step" aria-label="평가 계획">
-    <li><b>일주일 뒤</b><h2>게시한 썸네일과 지표 연결</h2><p>노출이 충분한지 확인한 뒤 클릭률을 해석합니다.</p></li>
-    <li><b>한 달 뒤</b><h2>썸네일 문구만 바꿔 비교</h2><p>채널 인증 후 같은 영상의 공식 A/B 테스트로 문구를 고릅니다.</p></li>
-    <li><b>세 달 뒤</b><h2>형식별 평가 기준 적용</h2><p>반복해서 나타난 반응을 보고 다음 편에서 바꿀 한 가지를 정합니다.</p></li>
+    <li><b>일주일 뒤</b><h2>게시한 시안과 지표 연결</h2><p>게시한 시안의 네 변수와 영상 노출수·클릭률을 기록합니다.</p></li>
+    <li><b>한 달 뒤</b><h2>한 번에 한 변수씩 비교</h2><p>인증 후 같은 영상에서 문장만 바꿔 시청 시간 점유율을 비교합니다.</p></li>
+    <li><b>세 달 뒤</b><h2>형식별로 다음 편 개선</h2><p>반복해서 나타난 반응을 보고 다음 편에서 바꿀 요소를 고릅니다.</p></li>
   </ol>
   <table aria-label="콘텐츠 형식별로 확인할 지표와 개선 예시">
     <colgroup><col><col><col></colgroup>
@@ -140,7 +227,7 @@ footer p strong { color:#f4f6f8; font-weight:600; }
   </table>
   <footer>
     <p><strong>AI 모의 선택</strong>과 <strong>실제 시청 지표</strong>는 따로 기록합니다.</p>
-    <a class="action" href="../index.html">현황판으로 돌아가기 →</a>
+    <nav aria-label="발표 자료"><a class="axis-link" href="demo.html#taxonomy">시안별 분류 예시</a><a class="action" href="../index.html">현황판 →</a></nav>
   </footer>
 </main>
 <!-- cursor-light:start -->
@@ -194,5 +281,81 @@ footer p strong { color:#f4f6f8; font-weight:600; }
 })();
 </script>
 <!-- cursor-light:end -->
+<dialog id="axis-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title">변수별 분류와 측정 계획</h2><button type="button" id="axis-close" autofocus>닫기 ×</button></div>
+  <div class="axis-set" role="group" aria-label="변수별 측정 계획 선택"><button type="button" data-axis="all">전체 38개</button><button type="button" data-axis="0">메시지 <span>12개</span></button><button type="button" data-axis="1">문장 <span>7개</span></button><button type="button" data-axis="2">시각 표현 <span>9개</span></button><button type="button" data-axis="3">의도한 감정 <span>10개</span></button></div>
+  <div aria-live="polite">    <section class="axis-item" data-item="0">
+      <h3>메시지 · 12개 <span>무엇을 말하나?</span></h3>
+      <ul aria-label="메시지 클래스"><li>기능설명형</li><li>활용제안형</li><li>결과강조형</li><li>문제해결형</li><li>비교대결형</li><li>시간비용형</li><li>실험검증형</li><li>위험경고형</li><li>통념반박형</li><li>원리설명형</li><li>사례분석형</li><li>미래전망형</li></ul>
+      <p class="rule" hidden>주된 메시지 한 가지를 기록합니다.</p>
+      <div class="experiment" hidden>
+        <p><b>비교 예시　</b>시간비용형과 활용제안형</p>
+        <p>그림과 문장 형식을 유지하고, 시간을 얼마나 아낄지와 어디에 쓸지를 각각 강조합니다.</p>
+        <p><b>확인할 지표　</b>같은 영상에서 두 안의 시청 시간 점유율을 비교합니다. 다른 영상에서도 결과가 반복되는지 확인합니다.</p>
+      </div>
+    </section>
+    <section class="axis-item" data-item="1">
+      <h3>문장 · 7개 <span>어떻게 말하나?</span></h3>
+      <ul aria-label="문장 클래스"><li>설명형</li><li>질문형</li><li>제안·명령형</li><li>조건형</li><li>목록형</li><li>인용형</li><li>무문구형</li></ul>
+      <p class="rule" hidden>주 형식 한 개와 보조 형식 한 개까지 기록합니다. 무문구형은 단독으로 씁니다.</p>
+      <div class="experiment" hidden>
+        <p><b>비교 예시　</b>질문형과 설명형</p>
+        <p>같은 제목과 그림에 ‘AI를 기다리면 더 빠를까?’와 ‘AI를 기다리면 더 빠른 경우’를 각각 넣습니다.</p>
+        <p><b>확인할 지표　</b>공식 A/B 테스트의 시청 시간 점유율로 비교합니다. 영상 전체의 클릭률은 시안별 결과와 구분합니다.</p>
+      </div>
+    </section>
+    <section class="axis-item" data-item="2">
+      <h3>시각 표현 · 9개 <span>무엇을 보여주나?</span></h3>
+      <ul aria-label="시각 표현 클래스"><li>결과물</li><li>전후 비교</li><li>실제 사용 화면</li><li>인물·표정</li><li>제품·로고</li><li>비교 구도</li><li>개념도·도식</li><li>실제 사건·장면</li><li>타이포그래피</li></ul>
+      <p class="rule" hidden>가장 중심이 되는 시각 표현 한 가지를 기록합니다.</p>
+      <div class="experiment" hidden>
+        <p><b>비교 예시　</b>비교 구도와 타이포그래피</p>
+        <p>문구와 색을 고정하고, 두 일정을 막대로 비교한 안과 숫자를 크게 보여 준 안을 만듭니다.</p>
+        <p><b>확인할 지표　</b>시청 시간 점유율을 비교합니다. 영상 초반 이탈이 크면 썸네일에서 약속한 결과가 첫 장면에 나오는지 확인합니다.</p>
+      </div>
+    </section>
+    <section class="axis-item" data-item="3">
+      <h3>의도한 감정 · 10개 <span>어떤 반응을 의도하나?</span></h3>
+      <ul aria-label="의도한 감정 클래스"><li>호기심</li><li>놀라움</li><li>기대감</li><li>공감</li><li>불안</li><li>손실 회피</li><li>성취 욕구</li><li>경쟁심</li><li>위기감</li><li>신뢰감</li></ul>
+      <p class="rule" hidden>제작자가 의도한 주된 감정 한 가지를 기록합니다.</p>
+      <div class="experiment" hidden>
+        <p><b>비교 예시　</b>호기심과 기대감</p>
+        <p>같은 주제에서 궁금증을 유도한 문구와 얻을 이익을 알려 주는 문구를 비교합니다.</p>
+        <p><b>확인할 지표　</b>두 문구의 시청 시간 점유율을 봅니다. 이 지표로 시청자가 실제로 느낀 감정을 알 수는 없습니다.</p>
+      </div>
+    </section>
+  </div>
+  <p class="axis-note"><a href="demo.html#taxonomy">A·B·C 분류 예시 보기 →</a></p>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('axis-dialog');
+  const tabs = dialog.querySelectorAll('button[data-axis]');
+  function showAxis(id) {
+    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.axis === id));
+    for (const item of dialog.querySelectorAll('[data-item]')) {
+      item.hidden = id !== 'all' && item.dataset.item !== id;
+      item.querySelector('.rule').hidden = item.querySelector('.experiment').hidden = id === 'all';
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  for (const button of document.querySelectorAll('button[data-axis]')) {
+    button.addEventListener('click', () => showAxis(button.dataset.axis));
+  }
+  document.getElementById('axis-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+  });
+  const light = document.querySelector('[data-cursor-light]');
+  if (light) {
+    const home = light.parentNode;
+    const positionLight = () => { if (dialog.open) dialog.append(light); else home.append(light); };
+    new MutationObserver(positionLight).observe(dialog, {attributes:true,attributeFilter:['open']});
+  }
+})();
+</script>
 </body>
 </html>
