@@ -102,6 +102,44 @@
     td:nth-child(3)::before{content:"연동할 지표　";color:var(--muted)}
     td:last-child::before{content:"→ "}
   }
+  .variables { border-top:1px solid var(--line); padding-top:1.55vh; }
+  .variables-head { display:flex; align-items:baseline; justify-content:space-between; gap:.6em 1.4em; flex-wrap:wrap; }
+  .variables-head h2 { color:var(--navy); font-size:1.4em; letter-spacing:-.055em; line-height:1.2; }
+  .variables-head p { color:var(--muted); font-size:.72em; max-width:46em; text-wrap:pretty; }
+  .variable-tabs { display:flex; flex-wrap:wrap; gap:.55em; margin:1em 0 1.15em; }
+  .variable-tab { font:inherit; font-size:clamp(14px,1.15vw,21px); font-weight:700; color:var(--navy); background:#fff; border:1px solid var(--line); border-top:3px solid #4d6990; padding:.6em .9em; cursor:pointer; }
+  .variable-tab span { color:var(--muted); font-weight:600; margin-left:.45em; }
+  .variable-tab:hover { border-color:#8fa6bf; }
+  .variable-tab[aria-selected="true"] { background:var(--pale); border-color:var(--accent); }
+  .variable-panel { font-size:clamp(13px,1.02vw,19px); line-height:1.45; }
+  .variable-panel[hidden] { display:none; }
+  .var-meta { display:flex; flex-wrap:wrap; gap:.25em 1.2em; color:var(--muted); font-size:.92em; margin:0 0 .55em; }
+  .var-meta code { color:var(--teal); font-weight:700; }
+  .variable-panel table { table-layout:fixed; }
+  .variable-panel col:nth-child(1) { width:9%; }
+  .variable-panel col:nth-child(2) { width:18%; }
+  .variable-panel col:nth-child(3) { width:19%; }
+  .variable-panel th, .variable-panel td { padding:.42em .5em; }
+  .variable-panel tbody th { color:var(--accent); font-weight:800; white-space:nowrap; }
+  .variable-panel tbody td:nth-child(2) { color:var(--navy); font-weight:700; }
+  .variable-panel tbody td:nth-child(3) { overflow-wrap:anywhere; }
+  .variable-panel tbody td:last-child { color:var(--ink); font-weight:400; }
+  @media(max-width:899px){
+    .variables { padding-top:22px; }
+    .variables-head h2 { font-size:1.5em; }
+    .variable-tab { font-size:15px; padding:.7em .8em; }
+    .variable-panel { font-size:13px; }
+    .variable-panel table, .variable-panel tbody, .variable-panel tr, .variable-panel th, .variable-panel td { display:block; }
+    .variable-panel thead { display:none; }
+    .variable-panel tr { margin:0 0 .8em; padding:.6em .7em; border:1px solid var(--line); background:#fff; }
+    .variable-panel th, .variable-panel td { border:0; padding:.28em 0; display:block; }
+    .variable-panel tbody th { background:transparent; border:0; color:var(--accent); font-size:1.05em; }
+    .variable-panel tbody th::before { content:"코드 "; color:var(--muted); font-weight:600; }
+    .variable-panel tbody td:nth-child(2)::before { content:"라벨 "; color:var(--muted); font-weight:600; }
+    .variable-panel tbody td:nth-child(3)::before { content:"영문 저장값 "; color:var(--muted); font-weight:600; }
+    .variable-panel tbody td:last-child::before { content:"분류 기준 "; color:var(--muted); font-weight:600; }
+    .variable-panel tr + tr { margin:0 0 .8em; }
+  }
 </style>
 </head>
 <body>
@@ -110,6 +148,92 @@
     <div class="title"><h1>AI 모의 평가에서 실제 시청자 반응으로</h1><span class="byline">평가 로드맵</span></div>
     <p class="context">아직 시청자 반응 데이터가 없어 AI 에이전트가 썸네일을 평가합니다.</p>
   </header>
+  <section class="variables" aria-labelledby="variables-title">
+    <div class="variables-head">
+      <h2 id="variables-title">썸네일 변수</h2>
+      <p>시안에 기록하는 네 가지 변수입니다. 버튼을 눌러 각 변수의 코드·라벨·영문 저장값·분류 기준을 확인하세요.</p>
+    </div>
+    <div class="variable-tabs" role="tablist" aria-label="썸네일 변수 선택">
+      <button type="button" class="variable-tab" role="tab" id="tab-message" aria-selected="true" aria-controls="panel-message">메시지 <span>12</span></button>
+      <button type="button" class="variable-tab" role="tab" id="tab-sentence" aria-selected="false" aria-controls="panel-sentence" tabindex="-1">문장 <span>7</span></button>
+      <button type="button" class="variable-tab" role="tab" id="tab-visual" aria-selected="false" aria-controls="panel-visual" tabindex="-1">시각 표현 <span>9</span></button>
+      <button type="button" class="variable-tab" role="tab" id="tab-emotion" aria-selected="false" aria-controls="panel-emotion" tabindex="-1">의도한 감정 <span>10</span></button>
+    </div>
+    <div class="variable-panel" id="panel-message" role="tabpanel" aria-labelledby="tab-message">
+      <p class="var-meta"><span>필드명 <code>message</code></span><span>타입 <code>enum</code></span><span>12개</span></p>
+      <table>
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">코드</th><th scope="col">라벨</th><th scope="col">영문 저장값</th><th scope="col">분류 기준</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">M01</th><td>기능설명형</td><td>feature</td><td>도구가 할 수 있는 기능 자체를 소개한다.</td></tr>
+          <tr><th scope="row">M02</th><td>활용제안형</td><td>application</td><td>구체적인 일이나 상황에서 쓰는 방법을 제안한다.</td></tr>
+          <tr><th scope="row">M03</th><td>결과강조형</td><td>outcome</td><td>완성된 결과물이나 달라진 상태를 먼저 보여준다.</td></tr>
+          <tr><th scope="row">M04</th><td>문제해결형</td><td>problem_solving</td><td>불편을 특정하고 그 해결책을 예고한다.</td></tr>
+          <tr><th scope="row">M05</th><td>비교대결형</td><td>comparison</td><td>대상 사이의 차이나 우선순위를 비교한다.</td></tr>
+          <tr><th scope="row">M06</th><td>시간비용형</td><td>time_cost</td><td>소요 시간·금액·절감 폭이 주된 약속이다.</td></tr>
+          <tr><th scope="row">M07</th><td>실험검증형</td><td>experiment</td><td>직접 시험한 과정이나 결과로 주장을 검토한다.</td></tr>
+          <tr><th scope="row">M08</th><td>위험경고형</td><td>risk_warning</td><td>피해 가능성이나 주의할 경계를 짚는다.</td></tr>
+          <tr><th scope="row">M09</th><td>통념반박형</td><td>myth_busting</td><td>시청자가 당연하게 여길 전제를 뒤집는다.</td></tr>
+          <tr><th scope="row">M10</th><td>원리설명형</td><td>mechanism</td><td>결과가 나오는 이유나 작동 과정을 설명한다.</td></tr>
+          <tr><th scope="row">M11</th><td>사례분석형</td><td>case_study</td><td>한 사건이나 구체적인 상황을 통해 쟁점을 풀이한다.</td></tr>
+          <tr><th scope="row">M12</th><td>미래전망형</td><td>outlook</td><td>지금과 비교해 앞으로 무엇이 바뀔지 묻거나 예측한다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="variable-panel" id="panel-sentence" role="tabpanel" aria-labelledby="tab-sentence" hidden>
+      <p class="var-meta"><span>필드명 <code>sentence</code></span><span>타입 <code>enum[]</code></span><span>7개</span></p>
+      <table>
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">코드</th><th scope="col">라벨</th><th scope="col">영문 저장값</th><th scope="col">분류 기준</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">S01</th><td>설명형</td><td>descriptive</td><td>상황이나 대상을 서술하거나 이름 붙인다.</td></tr>
+          <tr><th scope="row">S02</th><td>질문형</td><td>question</td><td>물음을 던져 답을 궁금하게 만든다.</td></tr>
+          <tr><th scope="row">S03</th><td>제안·명령형</td><td>call_to_action</td><td>보는 사람에게 특정 행동을 권하거나 지시한다.</td></tr>
+          <tr><th scope="row">S04</th><td>조건형</td><td>conditional</td><td>‘만약’ 또는 ‘~하면’으로 전제 상황을 설정한다.</td></tr>
+          <tr><th scope="row">S05</th><td>목록형</td><td>list</td><td>항목 개수를 밝히거나 여러 항목을 열거한다.</td></tr>
+          <tr><th scope="row">S06</th><td>인용형</td><td>quotation</td><td>실제 발화나 원문을 직접 인용한다.</td></tr>
+          <tr><th scope="row">S07</th><td>문구형</td><td>text_free</td><td>추가로 얻은 문구 없이 시각 요소만 전달한다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="variable-panel" id="panel-visual" role="tabpanel" aria-labelledby="tab-visual" hidden>
+      <p class="var-meta"><span>필드명 <code>visual</code></span><span>타입 <code>enum</code></span><span>9개</span></p>
+      <table>
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">코드</th><th scope="col">라벨</th><th scope="col">영문 저장값</th><th scope="col">분류 기준</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">V01</th><td>결과물</td><td>output</td><td>완성된 산출물을 화면의 중심에 둔다.</td></tr>
+          <tr><th scope="row">V02</th><td>전후 비교</td><td>before_after</td><td>같은 대상을 바꾸기 전과 후로 나눠 보여준다.</td></tr>
+          <tr><th scope="row">V03</th><td>실제 사용 화면</td><td>interface</td><td>도구를 쓰는 화면이나 실행 과정을 보여준다.</td></tr>
+          <tr><th scope="row">V04</th><td>인물·표정</td><td>people_expression</td><td>얼굴·시선·표정 또는 인물이 장면의 중심이다.</td></tr>
+          <tr><th scope="row">V05</th><td>제품·로고</td><td>product_logo</td><td>제품 외관이나 식별 가능한 브랜드 표시가 핵심이다.</td></tr>
+          <tr><th scope="row">V06</th><td>비교 구도</td><td>comparison_layout</td><td>시각적으로 두 대상의 차이를 대조한다. 단순 분할과 구별한다.</td></tr>
+          <tr><th scope="row">V07</th><td>개념도·도식</td><td>diagram</td><td>도형·선·기호로 구조와 관계를 전달한다.</td></tr>
+          <tr><th scope="row">V08</th><td>실제 사건·장면</td><td>real_scene</td><td>사건의 현장이나 맥락을 담은 장면이 핵심 증거다.</td></tr>
+          <tr><th scope="row">V09</th><td>타이포그래피</td><td>typography</td><td>그림보다 글자 자체의 형태나 배치가 중심이다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="variable-panel" id="panel-emotion" role="tabpanel" aria-labelledby="tab-emotion" hidden>
+      <p class="var-meta"><span>필드명 <code>emotion</code></span><span>타입 <code>enum</code></span><span>10개</span></p>
+      <table>
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">코드</th><th scope="col">라벨</th><th scope="col">영문 저장값</th><th scope="col">분류 기준</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">E01</th><td>호기심</td><td>curiosity</td><td>아직 드러나지 않은 답이나 사건의 뒷이야기를 궁금하게 한다.</td></tr>
+          <tr><th scope="row">E02</th><td>놀라움</td><td>surprise</td><td>예상과 다른 사실이나 결과로 첫 반응을 끌어낸다.</td></tr>
+          <tr><th scope="row">E03</th><td>기대감</td><td>anticipation</td><td>앞으로 얻게 될 긍정적인 변화를 떠올리게 한다.</td></tr>
+          <tr><th scope="row">E04</th><td>공감</td><td>empathy</td><td>자기 경험이나 타인의 입장에 자신을 대입하게 한다.</td></tr>
+          <tr><th scope="row">E05</th><td>불안</td><td>anxiety</td><td>앞으로 생길지 모르는 불확실한 변화를 걱정하게 한다.</td></tr>
+          <tr><th scope="row">E06</th><td>손실 회피</td><td>loss_aversion</td><td>이미 누리는 가치나 혜택을 잃지 않으려는 마음을 자극한다.</td></tr>
+          <tr><th scope="row">E07</th><td>성취 욕구</td><td>achievement</td><td>스스로 해내거나 더 잘하고 싶은 동기를 자극한다.</td></tr>
+          <tr><th scope="row">E08</th><td>경쟁심</td><td>competition</td><td>남보다 먼저 하거나 뒤처지지 않으려는 마음을 자극한다.</td></tr>
+          <tr><th scope="row">E09</th><td>위기감</td><td>urgency</td><td>임박한 위험과 대응할 필요성을 느끼게 한다.</td></tr>
+          <tr><th scope="row">E10</th><td>신뢰감</td><td>trust</td><td>근거나 검증 과정을 보고 믿을 만하다고 느끼게 한다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
   <ol class="timeline" aria-label="평가 계획">
     <li><b>일주일 뒤</b><h2>썸네일과 영상 지표 연결</h2><p>썸네일의 네 변수와 영상의 <span>노출수·클릭률</span>을 기록합니다.</p></li>
     <li><b>한 달 뒤</b><h2>같은 영상으로 A/B 테스트</h2><p>인증 후 문장만 바꿔 시안별 <span>시청 시간 점유율</span>을 비교합니다.</p></li>
@@ -179,5 +303,44 @@
 })();
 </script>
 <!-- cursor-light:end -->
+<script>
+(() => {
+  const tablist = document.querySelector('[role="tablist"]');
+  if (!tablist) return;
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+  function select(index, focus) {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !selected;
+    });
+    if (focus) tabs[index].focus();
+  }
+
+  tablist.addEventListener('click', event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (!tab) return;
+    select(tabs.indexOf(tab), false);
+  });
+
+  tablist.addEventListener('keydown', event => {
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    select(next, true);
+  });
+
+  select(0, false);
+})();
+</script>
 </body>
 </html>
