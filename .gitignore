@@ -5,6 +5,7 @@
 /docs/*
 !/docs/index.html
 !/docs/board.css
+!/docs/retro.pdf
 !/docs/talk/
 /docs/talk/*
 !/docs/talk/intro.html
