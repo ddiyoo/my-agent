@@ -117,7 +117,8 @@ main #revision>.v-take{border-left:4px solid var(--teal);padding:.58em .72em;mar
 #taxonomy .class-group li{font-size:.9em;line-height:1.39;white-space:nowrap;color:var(--ink)}
 #taxonomy .class-group li:not(:last-child)::after{content:"·";margin-inline:.28em;color:#8396b0}
 #taxonomy .class-group .used{color:var(--accent);font-weight:730}
-#taxonomy code{font:500 .93em ui-monospace,monospace;letter-spacing:-.03em}
+#classes .legend{float:right;color:var(--accent);font-size:.86em;font-weight:670;line-height:1.68}
+#classes .type-note{text-wrap:balance}
 @media(max-width:540px){
  #taxonomy table{font-size:clamp(13px,3.63vw,18px)}
  #taxonomy th:first-child{width:22%}
@@ -162,6 +163,7 @@ main #revision>.v-take{border-left:4px solid var(--teal);padding:.58em .72em;mar
 <p class="type-note"><b>분류와 투표</b>　네 변수로 시안의 특징을 기록합니다. Solar Mini는 이미지 분석 도구의 설명을 읽고 시안을 고른 이유를 밝혔습니다.</p>
 </div>
 <div id="classes">
+<span class="legend">파란색 · 시안에 쓰인 클래스</span>
 <h3>전체 클래스</h3>
 <div class="class-group">
 <h4><b>메시지 · 12개</b><span>무엇을 말하나?</span></h4>
@@ -179,23 +181,7 @@ main #revision>.v-take{border-left:4px solid var(--teal);padding:.58em .72em;mar
 <h4><b>의도한 감정 · 10개</b><span>어떤 반응을 의도하나?</span></h4>
 <ul aria-label="의도한 감정 클래스"><li class="used">호기심</li><li class="used">놀라움</li><li class="used">기대감</li><li>공감</li><li>불안</li><li>손실 회피</li><li>성취 욕구</li><li>경쟁심</li><li>위기감</li><li>신뢰감</li></ul>
 </div>
-<p class="type-note"><b>파란색</b>은 세 시안의 분류 예시에 쓰인 클래스입니다.</p>
-</div>
-<div class="explanation">
-<h3>세 시안을 이렇게 분류한 이유</h3>
-<p><strong>A</strong>　‘기다리면 더 빠를까’라는 질문으로 바로 시작해야 빠르다는 통념을 뒤집습니다. ‘기다리면’은 조건, ‘더 빠를까’는 질문입니다.</p>
-<p><strong>B</strong>　두 막대로 12개월과 7.9개월을 비교해, 기다린 쪽이 더 빨리 끝나는 모의 사례를 강조합니다.</p>
-<p><strong>C</strong>　폴더와 화살표를 써서 다음 AI에서도 자료를 다시 쓸 수 있다는 활용법을 보여 줍니다.</p>
-<p><strong>A 수정 후</strong>　‘AI를’을 추가해도 네 분류는 같습니다. 그래서 바꾼 문구와 수정 전후 결과도 따로 기록했습니다.</p>
-</div>
-<div class="explanation">
-<h3>변수별 선택 규칙과 저장 형식</h3>
-<p><strong>메시지</strong>　<code>message · enum</code>　주된 메시지 1개</p>
-<p><strong>문장</strong>　<code>sentence · enum[]</code>　주 형식 1개 + 보조 1개까지</p>
-<p><strong>시각 표현</strong>　<code>visual · enum</code>　중심 표현 1개</p>
-<p><strong>의도한 감정</strong>　<code>emotion · enum</code>　주된 감정 1개</p>
-<p>문장만 주 형식과 보조 형식을 함께 쓸 수 있습니다. 무문구형은 단독으로 쓰고, 미분류 값은 비워 둡니다.</p>
-<p>감정은 제작자가 기대한 반응입니다. 시청자가 실제로 느낀 감정은 측정하지 않았습니다.</p>
+<p class="type-note">썸네일을 네 가지 변수로 분류하고, 향후 실제 시청자 반응과 연결해 개선합니다.</p>
 </div>
 </section>
 <section id="pick">
