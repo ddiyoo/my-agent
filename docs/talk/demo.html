@@ -163,4 +163,55 @@ const sections=[...document.querySelectorAll('section')],links=[...document.quer
 function highlight(){let i=0;sections.forEach((s,j)=>{if(s.getBoundingClientRect().top<=innerHeight*.33)i=j});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)i=links.length-1;links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',highlight,{passive:true});addEventListener('resize',highlight);highlight()
 </script>
+<!-- cursor-light:start -->
+<style>
+[data-cursor-light] {
+  position:fixed; top:0; left:0; width:clamp(310px,32vw,520px); aspect-ratio:1;
+  z-index:2147483646; pointer-events:none; user-select:none; border-radius:50%;
+  opacity:0; transition:opacity 180ms ease-out; will-change:transform,opacity;
+  background:
+    radial-gradient(closest-side,rgba(255,255,255,.36),rgba(255,255,255,.24) 9%,rgba(255,255,255,.14) 24%,rgba(255,255,255,.055) 52%,transparent 100%),
+    radial-gradient(closest-side,transparent 6%,rgba(37,60,86,.135) 22%,rgba(53,80,109,.058) 46%,transparent 82%);
+}
+[data-cursor-light]::after {
+  content:""; position:absolute; inset:0; margin:auto; width:22px; height:22px;
+  border-radius:50%; border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:0 0 2px 1px rgba(14,30,48,.43),0 0 11px 3px rgba(255,255,255,.6),0 0 38px 9px rgba(255,255,255,.2);
+}
+[data-cursor-light].visible {opacity:1; transition-duration:80ms}
+@media (prefers-reduced-motion:reduce) { [data-cursor-light], [data-cursor-light].visible { transition:none } }
+@media print, (forced-colors:active) { [data-cursor-light] {display:none} }
+</style>
+<div data-cursor-light aria-hidden="true"></div>
+<script>
+(() => {
+  const light = document.querySelector('[data-cursor-light]');
+  let x, y, frame = 0;
+  function paint() {
+    frame = 0;
+    light.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+    light.classList.add('visible');
+  }
+  function hide() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    light.classList.remove('visible');
+  }
+  function move(event) {
+    if (event.pointerType === 'touch') return hide();
+    x = event.clientX;
+    y = event.clientY;
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+  const options = {capture:true, passive:true};
+  window.addEventListener('pointermove', move, options);
+  window.addEventListener('pointerdown', move, options);
+  window.addEventListener('pointerout', event => { if (!event.relatedTarget) hide(); }, options);
+  window.addEventListener('pointercancel', hide, options);
+  window.addEventListener('blur', hide);
+  window.addEventListener('pagehide', hide);
+  document.addEventListener('visibilitychange', hide);
+})();
+</script>
+<!-- cursor-light:end -->
 </body></html>
