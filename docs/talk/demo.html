@@ -11,15 +11,9 @@
   --pad:clamp(18px,4.45vw,46px);
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:76px}
 body{background:#e9ebef;color:var(--ink);margin:0;font:500 clamp(21px,3.68vw,28px)/1.42 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 h1,h2,h3,p,figure,ol,dl,dd{margin:0}
-header,main,footer{width:min(100%,948px);margin:auto;padding-inline:var(--pad);background:white}
-header{position:sticky;top:0;z-index:5;border-top:6px solid var(--navy);border-bottom:1px solid var(--line)}
-.progress{padding:0;display:flex;justify-content:space-between;gap:6px;list-style:none;cursor:default;user-select:none}
-.progress li{position:relative;padding:.68em 0;color:var(--quiet);font-size:clamp(16px,3.5vw,24px);font-weight:620}
-.progress li[aria-current]{color:var(--accent);font-weight:750}
-.progress li[aria-current]::after{position:absolute;content:"";height:4px;background:var(--accent);inset:auto 0 0}
+main,footer{width:min(100%,948px);margin:auto;padding-inline:var(--pad);background:white}
 a{color:var(--accent);text-decoration:none;font-weight:650}
 a:hover{text-decoration:underline;text-underline-offset:.17em}
 a:focus-visible,summary:focus-visible{outline:3px solid #e89123;outline-offset:3px}
@@ -32,7 +26,7 @@ p{color:var(--ink);margin-top:.76em;max-width:32em;text-wrap:pretty}
 p strong{color:var(--navy)}
 .tag{display:flex;gap:.6em;align-items:center;margin-bottom:.78em;font-weight:690;color:var(--accent);font-size:clamp(19px,3.6vw,24px)}
 time{letter-spacing:.01em;color:var(--quiet);font-weight:500;margin-left:auto;white-space:nowrap}
-#source{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(26px,5.5vh,70px)}
+#source{min-height:100svh;border-top:6px solid var(--navy);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(26px,5.5vh,70px)}
 #source .tag{padding-bottom:.58em;border-bottom:1px solid var(--line)}
 #source p{font-size:1.08em;line-height:1.48;text-wrap:balance;color:var(--quiet)}
 #source .prompt{margin-top:clamp(28px,5.6vh,68px);text-wrap:balance}
@@ -63,7 +57,7 @@ dl{margin-top:.9em;border-top:3px solid var(--navy)}dd{color:var(--ink)}dt{font-
 details{padding:1em 0 0}summary{cursor:pointer;color:var(--accent);font-weight:630}
 footer{display:flex;justify-content:space-between;align-items:center;gap:.45em;flex-wrap:wrap;padding-block:1.25em 2.6em}
 footer a:last-child{background:var(--navy);color:white;padding:.48em .82em}
-@media(max-width:500px){.gallery figure{gap:.55em;grid-template-columns:1.25fr 1fr}.gallery figcaption{font-size:17px}.pair{gap:.45em}.pair figcaption{font-size:17px}dl>div{grid-template-columns:1fr;gap:0}.progress li{font-size:clamp(14px,4vw,18px)}.progress{gap:3px}}
+@media(max-width:500px){.gallery figure{gap:.55em;grid-template-columns:1.25fr 1fr}.gallery figcaption{font-size:17px}.pair{gap:.45em}.pair figcaption{font-size:17px}dl>div{grid-template-columns:1fr;gap:0}}
 #revision{font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
 #revision .v-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.25em;margin:1em 0}
 #revision .v-piece{border-top:2px solid #8fa5c1;padding:.55em 0 .12em}
@@ -144,12 +138,6 @@ main #revision>.v-take{border-left:4px solid var(--teal);padding:.58em .72em;mar
 </style>
 </head>
 <body>
-<header>
-  <ol class="progress" aria-label="시연 진행 순서">
-    <li aria-current="step">원문</li><li>시안</li><li>변수</li><li>선택</li>
-    <li>집계</li><li>수정</li><li>검증</li><li>전후</li>
-  </ol>
-</header>
 <main>
 <section id="source" aria-labelledby="source-title">
 <div class="tag">입력 자료 · Threads 원문<time>00:00</time></div>
@@ -272,24 +260,6 @@ main #revision>.v-take{border-left:4px solid var(--teal);padding:.58em .72em;mar
 </section>
 </main>
 <footer><a href="../index.html#proof">현황판</a><a href="roadmap.html">평가 로드맵 →</a></footer>
-<script>
-const sections = document.querySelectorAll('main > section');
-const steps = document.querySelectorAll('.progress li');
-function highlight() {
-  let current = 0;
-  sections.forEach((section, i) => {
-    if (section.getBoundingClientRect().top <= innerHeight / 3) current = i;
-  });
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = steps.length - 1;
-  steps.forEach((step, i) => {
-    if (i === current) step.setAttribute('aria-current', 'step');
-    else step.removeAttribute('aria-current');
-  });
-}
-addEventListener('scroll', highlight, {passive: true});
-addEventListener('resize', highlight);
-highlight();
-</script>
 <script>
 (() => {
   const controls = document.querySelectorAll('#taxonomy .class-switch button');
